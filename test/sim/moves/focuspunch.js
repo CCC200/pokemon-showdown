@@ -64,10 +64,13 @@ describe('Focus Punch', () => {
 	});
 
 	it(`should cause the user to lose focus if hit by an attacking move followed by a status move in one turn`, () => {
-		battle = common.createBattle({ gameType: 'doubles' }, [
-			[{ species: 'Chansey', ability: 'naturalcure', moves: ['focuspunch'] }, { species: 'Blissey', ability: 'naturalcure', moves: ['softboiled'] }],
-			[{ species: 'Venusaur', ability: 'overgrow', moves: ['magicalleaf'] }, { species: 'Ivysaur', ability: 'overgrow', moves: ['toxic'] }],
-		]);
+		battle = common.createBattle({ gameType: 'doubles' }, [[
+			{ species: 'Chansey', ability: 'naturalcure', moves: ['focuspunch'] },
+			{ species: 'Blissey', ability: 'naturalcure', moves: ['softboiled'] },
+		], [
+			{ species: 'Venusaur', ability: 'overgrow', moves: ['magicalleaf'] },
+			{ species: 'Ivysaur', ability: 'overgrow', moves: ['toxic'] },
+		]]);
 		battle.makeChoices('move focuspunch 1, move softboiled', 'move magicalleaf 1, move toxic 1');
 		assert.equal(battle.p1.active[0].status, 'tox');
 		assert.equal(battle.p2.active[0].hp, battle.p2.active[0].maxhp);
@@ -107,8 +110,7 @@ describe('Focus Punch', () => {
 		]]);
 
 		battle.makeChoices();
-		const tighteningFocusMessage = battle.log.indexOf('|-singleturn|p1a: Chansey|move: Focus Punch');
-		assert(tighteningFocusMessage > 0);
+		assert.log(battle, '|-singleturn|p1a: Chansey|move: Focus Punch');
 	});
 
 	it(`should not tighten the Pokemon's focus when Dynamaxing or already Dynamaxed`, () => {
@@ -120,8 +122,7 @@ describe('Focus Punch', () => {
 
 		battle.makeChoices('move focuspunch dynamax', 'auto');
 		battle.makeChoices('move focuspunch', 'auto');
-		const tighteningFocusMessage = battle.log.indexOf('|-singleturn|p1a: Chansey|move: Focus Punch');
-		assert(tighteningFocusMessage < 0);
+		assert.false.log(battle, '|-singleturn|p1a: Chansey|move: Focus Punch');
 	});
 
 	it(`should tighten focus after switches in Gen 5+`, () => {
@@ -133,10 +134,10 @@ describe('Focus Punch', () => {
 		]]);
 
 		battle.makeChoices('move focuspunch', 'switch 2');
-		const log = battle.getDebugLog();
-		const focusPunchChargeIndex = log.indexOf('|-singleturn|');
-		const switchIndex = log.indexOf('|switch|p2a: Wynaut');
-		assert(focusPunchChargeIndex > switchIndex, `Focus Punch's charge message should occur after switches in Gen 5+`);
+		assert.logOrder(battle, [
+			'|switch|p2a: Wynaut',
+			'|-singleturn|',
+		]);
 	});
 
 	it(`should tighten focus before switches in Gens 3-4`, () => {
@@ -148,9 +149,9 @@ describe('Focus Punch', () => {
 		]]);
 
 		battle.makeChoices('move focuspunch', 'switch 2');
-		const log = battle.getDebugLog();
-		const focusPunchChargeIndex = log.indexOf('|-singleturn|');
-		const switchIndex = log.indexOf('|switch|p2a: Wynaut');
-		assert(focusPunchChargeIndex < switchIndex, `Focus Punch's charge message should occur before switches in Gens 3-4`);
+		assert.logOrder(battle, [
+			'|-singleturn|',
+			'|switch|p2a: Wynaut',
+		]);
 	});
 });

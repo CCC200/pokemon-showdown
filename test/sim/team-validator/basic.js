@@ -2,8 +2,30 @@
 
 const assert = require('../../assert');
 const Teams = require('../../../dist/sim/teams').Teams;
+const { TeamValidator } = require('../../../dist/sim/team-validator');
 
 describe('Team Validator', () => {
+	describe('minimal validation', () => {
+		it('should require enough Pokémon to fill the active slots', () => {
+			const team = [{ species: 'Blissey', moves: ['Metronome'] }];
+			assert(TeamValidator.validateTeamMinimal([], Dex.formats.get('gen9ou')));
+			assert(TeamValidator.validateTeamMinimal(team, Dex.formats.get('gen9doublesou')));
+			assert.equal(TeamValidator.validateTeamMinimal(team, Dex.formats.get('gen9ou')), null);
+		});
+
+		it('should reject sets without moves', () => {
+			const team = [{ species: 'Blissey', moves: [] }];
+			assert.match(TeamValidator.validateTeamMinimal(team, Dex.formats.get('gen9ou')), /no moves/);
+		});
+
+		it('should allow unrecognized moves, abilities and items without changing the set', () => {
+			const set = Object.freeze({
+				name: 'Blissey', moves: ['Unknown Move'], ability: 'Unknown Ability', item: 'Unknown Item',
+			});
+			assert.equal(TeamValidator.validateTeamMinimal([set], Dex.formats.get('gen9ou')), null);
+		});
+	});
+
 	it('should have valid formats to work with', () => {
 		Dex.includeFormats();
 		for (const format in Dex.formatsCache) {
@@ -184,12 +206,20 @@ describe('Team Validator', () => {
 		assert.false.legalTeam(team, 'gen1ou');
 	});
 
+	it('should reject Max moves added directly to a Pokemon\'s moveset', () => {
+		const team = [
+			{ species: 'charizard', ability: 'blaze', moves: ['maxflare'], evs: { hp: 1 } },
+		];
+		assert.false.legalTeam(team, 'gen8anythinggoes');
+		assert.false.legalTeam(team, 'gen8customgame@@@-obtainable');
+	});
+
 	it('should reject exclusive G-Max moves added directly to a Pokemon\'s moveset', () => {
 		const team = [
 			{ species: 'charizard', ability: 'blaze', moves: ['gmaxwildfire'], evs: { hp: 1 }, gigantamax: true },
 		];
 		assert.false.legalTeam(team, 'gen8anythinggoes');
-		assert.false.legalTeam(team, 'gen8customgame@@@-nonexistent');
+		assert.false.legalTeam(team, 'gen8customgame@@@-obtainable');
 	});
 
 	it('should reject Gmax Pokemon from formats with Dynamax Clause', () => {
