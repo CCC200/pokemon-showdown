@@ -625,9 +625,17 @@ export class DexFormats {
 				throw e;
 			}
 		}
-		let Formats: AnyObject[] = require(`${__dirname}/../config/formats`).Formats;
+		// If config/formats-mod.ts exists, it takes priority over config/formats.ts
+		let formatsFile = 'formats';
+		try {
+			require.resolve(`${__dirname}/../config/formats-mod`);
+			formatsFile = 'formats-mod';
+		} catch (e: any) {
+			if (e.code !== 'MODULE_NOT_FOUND' && e.code !== 'ENOENT') throw e;
+		}
+		let Formats: AnyObject[] = require(`${__dirname}/../config/${formatsFile}`).Formats;
 		if (!Array.isArray(Formats)) {
-			throw new TypeError(`Exported property 'Formats' from "./config/formats.ts" must be an array`);
+			throw new TypeError(`Exported property 'Formats' from "./config/${formatsFile}.ts" must be an array`);
 		}
 		if (customFormats) Formats = mergeFormatLists(Formats as any, customFormats);
 

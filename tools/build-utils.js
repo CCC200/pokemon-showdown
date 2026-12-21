@@ -51,6 +51,15 @@ exports.transpile = decl => {
 		sourcemap: true,
 	});
 	fs.copyFileSync('./config/config-example.js', './dist/config/config-example.js');
+	// Delete compiled config files whose source no longer exists (e.g. config/formats-mod.ts)
+	for (const file of fs.readdirSync('./dist/config')) {
+		const match = /^(.*?)\.js(\.map)?$/.exec(file);
+		if (!match) continue;
+		const source = `./config/${match[1]}`;
+		if (!fs.existsSync(`${source}.ts`) && !fs.existsSync(`${source}.js`)) {
+			fs.rmSync(`./dist/config/${file}`, { force: true });
+		}
+	}
 	copyOverDataJSON();
 
 	// NOTE: replace is asynchronous - add additional replacements for the same path in one call instead of making multiple calls.
