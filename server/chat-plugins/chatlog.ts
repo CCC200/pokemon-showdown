@@ -8,6 +8,7 @@
 import { Utils, FS, Dashycode, ProcessManager, Net, Streams } from '../../lib';
 import { SQL } from '../../lib/database';
 import { roomlogTable } from '../roomlogs';
+import { ReplayLite } from '../replaylite';
 
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_MEMORY = 67108864; // 64MB
@@ -1335,6 +1336,13 @@ export const commands: Chat.ChatCommands = {
 		let log: string[];
 		if (tarRoom) {
 			log = tarRoom.log.log;
+		} else if (ReplayLite.enabled) {
+			const battleId = roomid.slice('battle-'.length);
+			const replayData = await ReplayLite.get(battleId);
+			if (!replayData) {
+				throw new Chat.ErrorMessage(`No room or replay found for that battle.`);
+			}
+			log = replayData.log ? replayData.log.split('\n') : [];
 		} else if (Rooms.Replays.db) {
 			let battleId = roomid.replace('battle-', '');
 			if (battleId.endsWith('pw')) {

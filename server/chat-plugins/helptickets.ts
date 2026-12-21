@@ -1,6 +1,7 @@
 import { FS, Utils, Net, ProcessManager } from '../../lib';
 import { getCommonBattles } from '../chat-commands/info';
 import * as ConfigLoader from '../config-loader';
+import { ReplayLite } from '../replaylite';
 import type { Punishment } from '../punishments';
 import type { PartialModlogEntry, ModlogID } from '../modlog';
 import { runPunishments } from './helptickets-auto';
@@ -932,7 +933,9 @@ export async function getBattleLog(battle: string, noReplay = false): Promise<Ba
 		if (noReplay) return null;
 		battle = battle.replace(`battle-`, ''); // don't wanna strip passwords
 
-		if (Rooms.Replays.db) { // direct conn exists, use it
+		if (ReplayLite.enabled) {
+			data = await ReplayLite.get(battle);
+		} else if (Rooms.Replays.db) { // direct conn exists, use it
 			if (battle.endsWith('pw')) {
 				battle = battle.slice(0, battle.lastIndexOf("-", battle.length - 2));
 			}

@@ -223,6 +223,19 @@ exports.routes = {
 };
 
 /**
+ * replaylite - optional custom replay backend (replay-lite)
+ *   If set, replays are uploaded to this server instead of the login server.
+ *   `url` is the base URL of the replay-lite server, e.g. 'http://127.0.0.1:5000'
+ *   `secret` must match the contents of replay-lite's secret.txt
+ * @type {{url: string, secret: string} | null}
+ */
+exports.replaylite = null;
+/* exports.replaylite = {
+	url: 'http://127.0.0.1:5000',
+	secret: 'your-secret-here',
+}; */
+
+/**
  * crashguardemail - if the server has been running for more than an hour
  *   and crashes, send an email using these settings, rather than locking down
  *   the server. Uncomment this definition if you want to use this feature;

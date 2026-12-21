@@ -44,6 +44,7 @@ import { Roomlogs, type Roomlog } from './roomlogs';
 import { RoomAuth } from './user-groups';
 import { type PartialModlogEntry, mainModlog } from './modlog';
 import { Replays } from './replays';
+import { ReplayLite } from './replaylite';
 import * as crypto from 'crypto';
 import type { SubProcessesConfig } from './config-loader';
 
@@ -2091,6 +2092,36 @@ export class GameRoom extends BasicRoom {
 			battle.replaySaved = 'auto';
 		} else {
 			battle.replaySaved = true;
+		}
+
+		// If a replay-lite backend is configured, upload there.
+
+		if (ReplayLite.enabled) {
+			try {
+				const fullid = await ReplayLite.upload({
+					id,
+					format: format.name,
+					formatid: format.id,
+					players: battle.players.map(p => p.name),
+					log,
+					inputlog: battle.inputLog?.join('\n') || null,
+					uploadtime: Math.trunc(Date.now() / 1000),
+					views: 0,
+					rating: Math.round(rating || 0) || null,
+					private: hidden,
+					password: password || null,
+				});
+				const url = `https://${Config.routes.replays}/${fullid}`;
+				connection?.popup(
+					`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
+					`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a> ` +
+					`<copytext value="${url}">Copy</copytext>`
+				);
+			} catch (e) {
+				connection?.popup(`Your replay could not be saved: ${e}`);
+				throw e;
+			}
+			return;
 		}
 
 		// If we have a direct connection to a Replays database, just upload the replay
