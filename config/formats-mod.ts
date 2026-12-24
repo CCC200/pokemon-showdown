@@ -60,7 +60,7 @@ export const Formats: FormatList = [
 		searchShow: false,
 		ruleset: [
 			'Picked Team Size = 3', 'Min Level = 50', 'Max Level = 55', 'Max Total Level = 155',
-			'Standard', 'Team Preview', 'Allow Tradeback'],
+			'Standard', 'Allow Tradeback'],
 		banlist: ['Uber'],
 	},
 	// Default Metas
