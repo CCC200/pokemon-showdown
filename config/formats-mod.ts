@@ -27,20 +27,17 @@ export const Formats: FormatList = [
 		name: "[Gen 9] Polished Crystal OU",
 		mod: 'polishedcrystal',
 		ruleset: ['Standard'],
-		teambuilderFormat: 'National Dex',
 		banlist: ['Uber', 'Shadow Tag'],
 	},
 	{
 		name: "[Gen 9] Polished Crystal Ubers",
 		mod: 'polishedcrystal',
 		ruleset: ['Standard'],
-		teambuilderFormat: 'National Dex',
 	},
 	{
 		name: "[Gen 9] Polished Crystal LC",
 		mod: 'polishedcrystal',
 		ruleset: ['Standard', 'Little Cup'],
-		teambuilderFormat: 'National Dex',
 		banlist: [
 			// tiers
 			'Uber', 'OU', 'UUBL', 'UU', 'RUBL', 'RU', 'NUBL', 'NU', 'PUBL', 'PU', 'ZUBL', 'ZU', 'NFE',
@@ -52,7 +49,6 @@ export const Formats: FormatList = [
 		name: "[Gen 9] Polished Crystal AG",
 		mod: 'polishedcrystal',
 		ruleset: ['Obtainable', '+Past', 'Sketch Post-Gen 7 Moves', 'Terastal Clause', '!Obtainable Misc', 'Any Hidden Power', 'HP Percentage Mod', 'Cancel Mod'],
-		teambuilderFormat: 'National Dex',
 		searchShow: false,
 	},
 	{
