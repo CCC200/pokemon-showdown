@@ -18,9 +18,8 @@ The column value will be ignored for repeat sections.
 */
 
 export const Formats: FormatList = [
-	// Pet Mods
 	{
-		section: "GSC Mods",
+		section: "Polished Crystal",
 		column: 1,
 	},
 	{
@@ -52,15 +51,8 @@ export const Formats: FormatList = [
 		searchShow: false,
 	},
 	{
-		section: "RBY Mods",
+		section: "RBY Metas",
 		column: 1,
-	},
-	{
-		name: "[Gen 1] ColorPlus OU",
-		mod: 'colorplus',
-		ruleset: ['Standard'],
-		banlist: ['Uber'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 1] Stadium Tradebacks Cup",
@@ -74,88 +66,63 @@ export const Formats: FormatList = [
 	// Default Metas
 	// Please keep these here for testing / debugging
 	{
-		section: "Past Gens",
+		section: "Past Gens OU",
 		column: 2,
 	},
 	{
 		name: "[Gen 8] OU",
 		mod: 'gen8',
+		searchShow: false,
 		ruleset: ['Standard', 'Dynamax Clause'],
 		banlist: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Power Construct', 'Sand Veil', 'Shadow Tag', 'Snow Cloak', 'King\'s Rock', 'Baton Pass'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 7] OU",
 		mod: 'gen7',
+		searchShow: false,
 		ruleset: ['Standard'],
 		banlist: ['Uber', 'Arena Trap', 'Power Construct', 'Shadow Tag', 'Baton Pass'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 6] OU",
 		mod: 'gen6',
+		searchShow: false,
 		ruleset: ['Standard', 'Evasion Abilities Clause'],
 		banlist: ['Uber', 'Arena Trap', 'Shadow Tag', 'King\'s Rock', 'Quick Claw', 'Razor Fang', 'Soul Dew', 'Baton Pass', 'Swagger'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 5] OU",
 		mod: 'gen5',
+		searchShow: false,
 		ruleset: ['Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', 'Gems Clause', 'Baton Pass Stat Clause'],
 		banlist: ['Uber', 'Arena Trap', 'Drizzle ++ Swift Swim', 'Drought ++ Chlorophyll', 'Sand Rush', 'Shadow Tag', 'King\'s Rock', 'Razor Fang', 'Soul Dew', 'Assist', 'Swagger'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 4] OU",
 		mod: 'gen4',
+		searchShow: false,
 		ruleset: ['Standard', 'Evasion Abilities Clause', 'Baton Pass Stat Trap Clause', 'Freeze Clause Mod', 'Sleep Moves Clause', '!Sleep Clause Mod'],
 		banlist: ['AG', 'Uber', 'Arena Trap', 'Quick Claw', 'Soul Dew', 'Swagger'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 3] OU",
 		mod: 'gen3',
-		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod', 'Speed Pass Clause'],
-		banlist: ['Uber', 'Smeargle + Ingrain', 'Sand Veil', 'Soundproof', 'Assist', 'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web', 'Swagger'],
 		searchShow: false,
+		ruleset: ['Standard', 'One Boost Passer Clause', 'Accuracy Trap Clause', 'Freeze Clause Mod', 'Speed Pass Clause'],
+		banlist: ['Uber', 'Smeargle + Ingrain', 'Sand Veil', 'Soundproof', 'Quick Claw', 'Assist', 'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web', 'Swagger'],
 	},
 	{
 		name: "[Gen 2] OU",
 		mod: 'gen2',
+		searchShow: false,
 		ruleset: ['Standard'],
 		banlist: ['Uber', 'Mean Look + Baton Pass', 'Spider Web + Baton Pass'],
-		searchShow: false,
 	},
 	{
 		name: "[Gen 1] OU",
 		mod: 'gen1',
+		searchShow: false,
 		ruleset: ['Standard'],
 		banlist: ['Uber'],
-		searchShow: false,
-	},
-	{
-		name: "[Gen 1] Custom Game",
-		mod: 'gen1',
-		searchShow: false,
-		debug: true,
-		battle: {trunc: Math.trunc},
-		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Desync Clause Mod', 'Max Team Size = 24', 'Max Move Count = 24', 'Max Level = 9999', 'Default Level = 100'],
-	},
-	{
-		name: "[Gen 2] Custom Game",
-
-		mod: 'gen2',
-		searchShow: false,
-		debug: true,
-		battle: {trunc: Math.trunc},
-		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Max Team Size = 24', 'Max Move Count = 24', 'Max Level = 9999', 'Default Level = 100'],
-	},
-	{
-		name: "[Gen 3] Custom Game",
-		mod: 'gen3',
-		searchShow: false,
-		debug: true,
-		battle: {trunc: Math.trunc},
-		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Max Team Size = 24', 'Max Move Count = 24', 'Max Level = 9999', 'Default Level = 100'],
 	},
 ];
