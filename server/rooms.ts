@@ -2098,8 +2098,9 @@ export class GameRoom extends BasicRoom {
 
 		if (ReplayLite.enabled) {
 			try {
+				const idWithServer = Config.serverid === 'showdown' ? id : `${Config.serverid}-${id}`;
 				const fullid = await ReplayLite.upload({
-					id,
+					id: idWithServer,
 					format: format.name,
 					formatid: format.id,
 					players: battle.players.map(p => p.name),

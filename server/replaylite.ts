@@ -63,11 +63,15 @@ export const ReplayLite = new class {
 	}
 
 	async get(replayId: string): Promise<ReplayLiteReplay | null> {
+		const config = this.config;
 		const baseUrl = this.baseUrl();
-		if (!baseUrl) return null;
+		if (!config || !baseUrl) return null;
 
 		try {
-			const raw = await Net(`${baseUrl}/view/${encodeURIComponent(replayId)}`).get({ timeout: 30000 });
+			const raw = await Net(`${baseUrl}/view/${encodeURIComponent(replayId)}`).get({
+				timeout: 30000,
+				headers: { 'X-Replay-Lite-Secret': config.secret },
+			});
 			const parsed = JSON.parse(raw);
 			return parsed?.data ?? null;
 		} catch {
