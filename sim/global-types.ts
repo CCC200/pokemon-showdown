@@ -388,6 +388,18 @@ interface ModdedField extends Partial<Field> {
 
 interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	inherit?: string;
+	teambuilderConfig?: {
+		/** Generation used for battle graphics (sprites, backgrounds, scaling) */
+		graphicsGen?: number;
+		useDVs?: boolean;
+		disableTeraTypes?: boolean;
+		/** Only items explicitly defined in this mod's own data are legal */
+		excludeStandardItems?: boolean;
+		/** Only species explicitly defined in this mod's own data are legal */
+		excludeStandardDex?: boolean;
+		/** Only moves explicitly defined in this mod's own data are legal */
+		excludeStandardMoves?: boolean;
+	};
 	actions?: ModdedBattleActions;
 	pokemon?: ModdedBattlePokemon;
 	queue?: ModdedBattleQueue;

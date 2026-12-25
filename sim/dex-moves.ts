@@ -671,6 +671,7 @@ export class DexMoves {
 		if (this.allCache) return this.allCache;
 		const moves = [];
 		for (const id in this.dex.data.Moves) {
+			if (!this.dex.isDataAvailable('Moves', id as ID)) continue;
 			moves.push(this.getByID(id as ID));
 		}
 		this.allCache = Object.freeze(moves);

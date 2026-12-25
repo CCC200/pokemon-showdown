@@ -651,6 +651,9 @@ export class TeamValidator {
 		if (!set.evs) set.evs = TeamValidator.fillStats(null, ruleTable.evLimit === null ? 252 : 0);
 		if (!set.ivs) set.ivs = TeamValidator.fillStats(null, 31);
 
+		if (species.exists && !dex.isDataAvailable('Pokedex', species.id)) {
+			return [`The Pokemon "${species.name}" is not available in this mod.`];
+		}
 		if (ruleTable.has('obtainableformes')) {
 			problems.push(...this.validateForme(set));
 			species = dex.species.get(set.species);
@@ -695,9 +698,15 @@ export class TeamValidator {
 		if (!species.exists) {
 			return [`The Pokemon "${set.species}" does not exist.`];
 		}
+		if (!dex.isDataAvailable('Pokedex', species.id)) {
+			return [`The Pokemon "${species.name}" is not available in this mod.`];
+		}
 
 		if (item.id && !item.exists) {
 			return [`"${set.item}" is an invalid item.`];
+		}
+		if (item.id && !dex.isDataAvailable('Items', item.id)) {
+			return [`"${item.name}" is not an available item in this mod.`];
 		}
 		if (ability.id && !ability.exists) {
 			if (dex.gen < 3) {
@@ -859,6 +868,9 @@ export class TeamValidator {
 			if (!moveName) continue;
 			const move = dex.moves.get(Utils.getString(moveName));
 			if (!move.exists) return [`"${move.name}" is an invalid move.`];
+			if (!dex.isDataAvailable('Moves', move.id)) {
+				return [`"${move.name}" is not an available move in this mod.`];
+			}
 
 			problem = this.checkMove(set, move, setHas);
 			if (problem) {

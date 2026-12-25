@@ -118,6 +118,10 @@ export class ModdedDex {
 	parentMod = '';
 	modsLoaded = false;
 
+	/** IDs defined directly in this mod's own data files, before inheritance. */
+	explicitDataIds: Partial<Record<DataType, Set<string>>> = {};
+	private explicitCanonicalDataIds: Partial<Record<DataType, Set<string>>> = {};
+
 	dataCache: DexTableData | null;
 	textCache: { [lang: string]: TextTableData | null | undefined };
 
@@ -204,6 +208,44 @@ export class ModdedDex {
 			return this.data[dataType][id];
 		}
 		return (this.data[dataType][id] = Utils.deepClone(this.data[dataType][id]));
+	}
+
+	get teambuilderConfig(): ModdedBattleScriptsData['teambuilderConfig'] {
+		return (this.data.Scripts as any)?.teambuilderConfig;
+	}
+
+	/**
+	 * Whether a data entry exists in this mod, respecting `teambuilderConfig`
+	 * flags that disallow entries inherited from the mod's parent.
+	 */
+	isDataAvailable(dataType: 'Pokedex' | 'Items' | 'Moves', id: ID): boolean {
+		const config = this.teambuilderConfig;
+		if (!config) return true;
+		const exclude = dataType === 'Pokedex' ? config.excludeStandardDex :
+			dataType === 'Items' ? config.excludeStandardItems :
+			config.excludeStandardMoves;
+		if (!exclude) return true;
+		return this.getExplicitDataIds(dataType).has(id);
+	}
+
+	/** Explicit IDs plus their canonical/alias forms (e.g. `hijumpkick` → `highjumpkick`). */
+	getExplicitDataIds(dataType: 'Pokedex' | 'Items' | 'Moves'): Set<string> {
+		const cached = this.explicitCanonicalDataIds[dataType];
+		if (cached) return cached;
+		const canonical = new Set<string>();
+		const explicit = this.explicitDataIds[dataType];
+		if (explicit) {
+			const data = this.data[dataType] as any;
+			for (const explicitId of explicit) {
+				canonical.add(explicitId);
+				const alias = this.getAlias(explicitId as ID);
+				if (alias) canonical.add(alias);
+				const placeholderFor = data?.[explicitId]?.placeholderFor;
+				if (placeholderFor) canonical.add(toID(placeholderFor));
+			}
+		}
+		this.explicitCanonicalDataIds[dataType] = canonical;
+		return canonical;
 	}
 
 	effectToString() {
@@ -707,7 +749,13 @@ export class ModdedDex {
 			this.includeFormats();
 		}
 		for (const dataType of DATA_TYPES) {
-			dataCache[dataType] = this.loadDataFile(basePath, dataType);
+			const rawData = this.loadDataFile(basePath, dataType);
+			dataCache[dataType] = rawData;
+			if (!this.isBase && rawData) {
+				this.explicitDataIds[dataType] = new Set(
+					Object.keys(rawData).filter(entryId => rawData[entryId] !== null)
+				);
+			}
 			if (dataType === 'Rulesets' && !parentDex) {
 				for (const format of this.formats.all()) {
 					dataCache.Rulesets[format.id] = { ...format, ruleTable: null };

@@ -817,6 +817,7 @@ export class DexSpecies {
 		if (this.allCache) return this.allCache;
 		const species = [];
 		for (const id in this.dex.data.Pokedex) {
+			if (!this.dex.isDataAvailable('Pokedex', id as ID)) continue;
 			species.push(this.getByID(id as ID));
 		}
 		this.allCache = Object.freeze(species);
