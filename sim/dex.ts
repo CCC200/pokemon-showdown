@@ -214,6 +214,10 @@ export class ModdedDex {
 		return (this.data.Scripts as any)?.teambuilderConfig;
 	}
 
+	get disableTeraTypes(): boolean {
+		return !!this.teambuilderConfig?.disableTeraTypes;
+	}
+
 	/**
 	 * Whether a data entry exists in this mod, respecting `teambuilderConfig`
 	 * flags that disallow entries inherited from the mod's parent.

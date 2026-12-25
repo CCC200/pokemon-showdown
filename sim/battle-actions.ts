@@ -1980,7 +1980,7 @@ export class BattleActions {
 	runMegaEvoY?: (this: BattleActions, pokemon: Pokemon) => boolean;
 
 	canTerastallize(pokemon: Pokemon) {
-		if (pokemon.getItem().zMove || pokemon.canMegaEvo || this.dex.gen !== 9 ||
+		if (this.dex.disableTeraTypes || pokemon.getItem().zMove || pokemon.canMegaEvo || this.dex.gen !== 9 ||
 			(pokemon.baseSpecies.id === 'terapagos' && this.battle.ruleTable.has('terapagosterastallizationclause'))) {
 			return null;
 		}
@@ -1988,6 +1988,7 @@ export class BattleActions {
 	}
 
 	terastallize(pokemon: Pokemon) {
+		if (this.dex.disableTeraTypes) return;
 		if (pokemon.species.baseSpecies === 'Ogerpon' && !['Fire', 'Grass', 'Rock', 'Water'].includes(pokemon.teraType) &&
 			(!pokemon.illusion || pokemon.illusion.species.baseSpecies === 'Ogerpon')) {
 			this.battle.hint("If Ogerpon Terastallizes into a type other than Fire, Grass, Rock, or Water, the game crashes.", false, pokemon.side);

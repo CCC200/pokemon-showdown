@@ -47,7 +47,7 @@ export const Formats: FormatList = [
 	{
 		name: "[Gen 9] Polished Crystal AG",
 		mod: 'polishedcrystal',
-		ruleset: ['Obtainable', '+Past', 'Sketch Post-Gen 7 Moves', 'Terastal Clause', '!Obtainable Misc', 'Any Hidden Power', 'HP Percentage Mod', 'Cancel Mod'],
+		ruleset: ['Obtainable', '+Past', 'Sketch Post-Gen 7 Moves', '!Obtainable Misc', 'Any Hidden Power', 'HP Percentage Mod', 'Cancel Mod'],
 		searchShow: false,
 	},
 	{

@@ -737,8 +737,10 @@ export class TeamValidator {
 				set.hpType = type.name;
 			}
 		}
-		if ((this.gen === 9 && !dex.currentMod.startsWith('champions') && !ruleTable.has('terastalclause')) ||
-			ruleTable.has('bonustypemod')) {
+		if (!dex.disableTeraTypes && (
+			(this.gen === 9 && !dex.currentMod.startsWith('champions') && !ruleTable.has('terastalclause')) ||
+			ruleTable.has('bonustypemod')
+		)) {
 			const teraType = set.teraType || species.requiredTeraType || species.types[0];
 			const type = dex.types.get(teraType);
 			if (!type.exists || type.isNonstandard) {

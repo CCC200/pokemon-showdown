@@ -1203,7 +1203,8 @@ export class Pokemon {
 			entry.commanding = !!this.volatiles['commanding'] && !this.fainted;
 			entry.reviving = this.isActive && !!this.side.slotConditions[this.position]['revivalblessing'];
 		}
-		if (this.battle.gen === 9 && !this.battle.dex.currentMod.startsWith('champions')) {
+		if (this.battle.gen === 9 && !this.battle.dex.currentMod.startsWith('champions') &&
+			!this.battle.dex.disableTeraTypes) {
 			entry.teraType = this.teraType;
 			entry.terastallized = this.terastallized || '';
 		}
@@ -1545,7 +1546,7 @@ export class Pokemon {
 		this.ability = this.baseAbility;
 		this.hpType = this.baseHpType;
 		this.hpPower = this.baseHpPower;
-		if (this.canTerastallize === false) this.canTerastallize = this.teraType;
+		if (this.canTerastallize === false && !this.battle.dex.disableTeraTypes) this.canTerastallize = this.teraType;
 		for (const i in this.volatiles) {
 			if (this.volatiles[i].linkedStatus) {
 				this.removeLinkedVolatiles(this.volatiles[i].linkedStatus, this.volatiles[i].linkedPokemon);
