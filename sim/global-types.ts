@@ -391,7 +391,8 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	teambuilderConfig?: {
 		/** Generation used for battle graphics (sprites, backgrounds, scaling) */
 		graphicsGen?: number;
-		useDVs?: boolean;
+		/** Maximum IV value allowed for each stat (0-31) */
+		maxIV?: number;
 		disableTeraTypes?: boolean;
 		/** Only items explicitly defined in this mod's own data are legal */
 		excludeStandardItems?: boolean;

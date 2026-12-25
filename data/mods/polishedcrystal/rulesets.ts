@@ -22,12 +22,6 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 					return [`${baseSpecies} is tagged ${baseSpecies.tier}, which is banned.`];
 				}
 			}
-			// Verify DV limits
-			const ivStats = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
-			for (const stat of ivStats) {
-				if (set.ivs[stat.toLowerCase()] > 15)
-					return [`${species}'s ${stat} DV is above 15. Please set its value to 15 or lower.`];
-			}
 			// Mewtwo-Armored
 			const itemid = this.toID(set.item);
 			if (speciesid === 'mewtwoarmored' && itemid !== 'armorsuit')

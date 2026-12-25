@@ -218,6 +218,12 @@ export class ModdedDex {
 		return !!this.teambuilderConfig?.disableTeraTypes;
 	}
 
+	get maxIV(): number {
+		const maxIV = this.teambuilderConfig?.maxIV;
+		if (typeof maxIV !== 'number') return 31;
+		return Math.max(0, Math.min(31, Math.trunc(maxIV)));
+	}
+
 	/**
 	 * Whether a data entry exists in this mod, respecting `teambuilderConfig`
 	 * flags that disallow entries inherited from the mod's parent.

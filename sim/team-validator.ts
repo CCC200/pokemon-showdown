@@ -649,7 +649,18 @@ export class TeamValidator {
 		const setHas: { [k: string]: true } = {};
 
 		if (!set.evs) set.evs = TeamValidator.fillStats(null, ruleTable.evLimit === null ? 252 : 0);
-		if (!set.ivs) set.ivs = TeamValidator.fillStats(null, 31);
+		const maxIV = dex.maxIV;
+		if (!set.ivs) set.ivs = TeamValidator.fillStats(null, maxIV);
+		if (maxIV < 31) {
+			for (const stat of dex.stats.ids()) {
+				if (set.ivs[stat] > maxIV) {
+					problems.push(
+						`${name}'s ${dex.stats.shortNames[stat]} IV is above ${maxIV}. ` +
+						`Please set its value to ${maxIV} or lower.`
+					);
+				}
+			}
+		}
 
 		if (species.exists && !dex.isDataAvailable('Pokedex', species.id)) {
 			return [`The Pokemon "${species.name}" is not available in this mod.`];
@@ -1190,7 +1201,7 @@ export class TeamValidator {
 		const canBottleCap = dex.gen >= 7 && (set.level >= (dex.gen < 9 ? 100 : 50) || !ruleTable.has('obtainablemisc'));
 
 		if (!set.evs) set.evs = TeamValidator.fillStats(null, evLimit === null ? 252 : 0);
-		if (!set.ivs) set.ivs = TeamValidator.fillStats(null, 31);
+		if (!set.ivs) set.ivs = TeamValidator.fillStats(null, dex.maxIV);
 
 		const problems = [];
 		const name = set.name || set.species;
