@@ -4086,10 +4086,6 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "Illegal",
 		isNonstandard: "Unobtainable",
 	},
-	dudunsparcethreesegment: {
-		tier: "Illegal",
-		isNonstandard: "Unobtainable",
-	},
 	kingambit: {
 		tier: "Illegal",
 		isNonstandard: "Unobtainable",

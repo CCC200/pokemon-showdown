@@ -519,6 +519,33 @@ export class DexSpecies {
 		}
 		if (id && this.dex.data.Pokedex.hasOwnProperty(id)) {
 			const pokedexData = this.dex.data.Pokedex[id];
+			if ('isCosmeticForme' in pokedexData && pokedexData.isCosmeticForme && pokedexData.baseSpecies) {
+				// Cosmetic formes inherit everything from their base species.
+				const baseSpecies = this.get(pokedexData.baseSpecies);
+				if (baseSpecies.exists && baseSpecies.id !== id) {
+					const forme = pokedexData.forme || (
+						pokedexData.name.startsWith(baseSpecies.baseSpecies + '-') ?
+							pokedexData.name.slice(baseSpecies.baseSpecies.length + 1) : ''
+					);
+					const name = pokedexData.name ||
+						(forme ? `${baseSpecies.baseSpecies}-${forme}` : baseSpecies.baseSpecies);
+					species = new Species({
+						...baseSpecies,
+						...pokedexData,
+						name,
+						baseSpecies: baseSpecies.baseSpecies,
+						forme,
+						baseForme: "",
+						otherFormes: null,
+						cosmeticFormes: null,
+						formeOrder: null,
+						spriteid: '',
+						isCosmeticForme: true,
+					});
+					this.speciesCache.set(id, this.dex.deepFreeze(species));
+					return species;
+				}
+			}
 			const baseSpeciesTags = pokedexData.baseSpecies && this.dex.data.Pokedex[toID(pokedexData.baseSpecies)].tags;
 			species = new Species({
 				tags: baseSpeciesTags,
