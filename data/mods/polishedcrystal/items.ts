@@ -9,6 +9,14 @@ export const Items: {[k: string]: ModdedItemData} = {
     berserkgene: {
         inherit: true,
         shortDesc: "On switch-in, raises holder's Attack by 2 and confuses it. Single use.",
+        // Activate during the switch-in event instead of on Update, so opposing
+        // Mirror Herb / Opportunist can copy the boost immediately.
+        onUpdate: undefined,
+        onStart(pokemon) {
+            if (pokemon.useItem()) {
+                pokemon.addVolatile('confusion');
+            }
+        },
     },
     pinkbow: {
         inherit: true,
