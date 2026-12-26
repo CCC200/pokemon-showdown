@@ -285,6 +285,11 @@ interface ModdedBattleSide {
 	) => boolean;
 	allies?: (this: Side, all?: boolean) => Pokemon[];
 	canDynamaxNow?: (this: Side) => boolean;
+	choose?: (this: Side, input: string) => any;
+	chooseMove?: (
+		this: Side, moveText?: string | number, targetLoc?: number,
+		event?: 'mega' | 'megax' | 'megay' | 'zmove' | 'ultra' | 'dynamax' | 'terastallize' | ''
+	) => any;
 	chooseSwitch?: (this: Side, slotText?: string) => any;
 	getChoice?: (this: Side) => string;
 	getRequestData?: (this: Side, forAlly?: boolean) => { name: string, id: ID, pokemon: AnyObject[] };
@@ -413,6 +418,7 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	debug?: (this: Battle, activity: string) => void;
 	getActionSpeed?: (this: Battle, action: AnyObject) => void;
 	init?: (this: ModdedDex) => void;
+	getRequests?: (this: Battle, type: import('./battle').RequestState) => import('./side').ChoiceRequest[];
 	maybeTriggerEndlessBattleClause?: (
 		this: Battle, trappedBySide: boolean[], stalenessBySide: ('internal' | 'external' | undefined)[]
 	) => boolean | undefined;

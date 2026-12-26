@@ -28,7 +28,7 @@ import { type Move } from './dex-moves';
 
 /** A single action that can be chosen. Choices will have one Action for each pokemon. */
 export interface ChosenAction {
-	choice: 'move' | 'switch' | 'instaswitch' | 'revivalblessing' | 'team' | 'shift' | 'pass';// action type
+	choice: 'move' | 'switch' | 'instaswitch' | 'revivalblessing' | 'team' | 'shift' | 'pass' | 'conversion';// action type
 	pokemon?: Pokemon; // the pokemon doing the action
 	targetLoc?: number; // relative location of the target to pokemon (move action only)
 	moveid?: string; // a move to use (move action only)
@@ -133,6 +133,7 @@ export interface SwitchRequest {
 	wait?: undefined;
 	teamPreview?: undefined;
 	forceSwitch: boolean[];
+	conversion?: undefined;
 	side: SideRequestData;
 	noCancel?: boolean;
 	update?: boolean;
@@ -141,6 +142,7 @@ export interface TeamPreviewRequest {
 	wait?: undefined;
 	teamPreview: true;
 	forceSwitch?: undefined;
+	conversion?: undefined;
 	maxChosenTeamSize?: number;
 	side: SideRequestData;
 	noCancel?: boolean;
@@ -149,20 +151,47 @@ export interface MoveRequest {
 	wait?: undefined;
 	teamPreview?: undefined;
 	forceSwitch?: undefined;
+	conversion?: undefined;
 	active: PokemonMoveRequestData[];
 	side: SideRequestData;
 	ally?: SideRequestData;
 	noCancel?: boolean;
 	update?: boolean;
 }
+export interface ConversionMoveData {
+	/** Display name of the move */
+	name: string;
+	id: ID;
+	/** Type the user will change into if this move is chosen */
+	type: string;
+	pp?: number;
+	maxpp?: number;
+	disabled?: boolean;
+}
+export interface ConversionRequest {
+	wait?: undefined;
+	teamPreview?: undefined;
+	forceSwitch?: undefined;
+	active?: undefined;
+	conversion: {
+		/** Index in `side.pokemon` of the Pokémon that used Conversion */
+		index: number;
+		/** The user's other moves (Conversion itself is excluded) */
+		moves: ConversionMoveData[];
+	};
+	side: SideRequestData;
+	ally?: SideRequestData;
+	noCancel?: boolean;
+}
 export interface WaitRequest {
 	wait: true;
 	teamPreview?: undefined;
 	forceSwitch?: undefined;
+	conversion?: undefined;
 	side: SideRequestData;
 	noCancel?: boolean;
 }
-export type ChoiceRequest = SwitchRequest | TeamPreviewRequest | MoveRequest | WaitRequest;
+export type ChoiceRequest = SwitchRequest | TeamPreviewRequest | MoveRequest | ConversionRequest | WaitRequest;
 
 export class Side {
 	readonly battle: Battle;
@@ -288,6 +317,7 @@ export class Side {
 		if (this.activeRequest === null || this.activeRequest.wait) return '';
 		if (this.activeRequest.teamPreview) return 'teampreview';
 		if (this.activeRequest.forceSwitch) return 'switch';
+		if (this.activeRequest.conversion) return 'conversion';
 		return 'move';
 	}
 
@@ -535,6 +565,9 @@ export class Side {
 
 		if (this.requestState === 'teampreview') {
 			return this.choice.actions.length >= this.pickedTeamSize();
+		}
+		if (this.requestState === 'conversion') {
+			return this.choice.actions.length >= 1;
 		}
 
 		// current request is move/switch
@@ -1373,7 +1406,7 @@ export class Side {
 				i++;
 				if (i > 10) throw new Error(`autoChoose failed: infinite looping`);
 			}
-		} else if (this.requestState === 'move') {
+		} else if (this.requestState === 'move' || this.requestState === 'conversion') {
 			let i = 0;
 			while (!this.isChoiceDone()) {
 				if (!this.chooseMove()) throw new Error(`autoChoose crashed: ${this.choice.error}`);

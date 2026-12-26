@@ -108,10 +108,11 @@ type Part = string | number | boolean | Pokemon | Side | Effect | Move | null | 
 //   - 'teampreview': beginning of BW/XY/SM battle (Team Preview)
 //   - 'move': beginning of each turn
 //   - 'switch': end of turn if fainted (or mid turn with switching effects)
+//   - 'conversion': mid turn, when a move asks its user to pick one of their moves
 //   - '': no request. Used between turns, or when the battle is over.
 //
 // An individual Side's request state is encapsulated in its `activeRequest` field.
-export type RequestState = 'teampreview' | 'move' | 'switch' | '';
+export type RequestState = 'teampreview' | 'move' | 'switch' | 'conversion' | '';
 
 export class Battle {
 	readonly id: ID;

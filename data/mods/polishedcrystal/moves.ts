@@ -1,3 +1,6 @@
+import type { Pokemon } from '../../../sim/pokemon';
+import { getConversionMoves } from './scripts';
+
 export const Moves: {[k: string]: ModdedMoveData} = {
 	// New moves
 	hiddenpowerfairy: {
@@ -20,6 +23,20 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		desc: "Has a 10% chance to freeze the target. If the weather is Hail, this move does not check accuracy.",
 		shortDesc: "10% chance to freeze foe(s). Can't miss in Hail.",
+	},
+	conversion: {
+		inherit: true,
+		desc: "Changes the user's type to the type of one of its other moves, chosen by the user.",
+		shortDesc: "Changes the user's type to that of one of its other moves.",
+		onTryHit(target?: Pokemon) {
+			if (!target) return false;
+			if (!getConversionMoves(target).length) return false;
+			if (this.gen >= 5 && (target.species.num === 493 || target.species.num === 773)) return false;
+			if (target.terastallized) return false;
+		},
+		onHit(target: Pokemon) {
+			(this as Battle & { pendingConversion?: Pokemon | null }).pendingConversion = target;
+		},
 	},
 	cut: {
 		inherit: true,
@@ -865,9 +882,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	spore: {
-		inherit: true,
-	},
-	conversion: {
 		inherit: true,
 	},
 	hyperfang: {

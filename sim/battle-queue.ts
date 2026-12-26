@@ -175,6 +175,7 @@ export class BattleQueue {
 				team: 1,
 				start: 2,
 				instaswitch: 3,
+				conversion: 3,
 				beforeTurn: 4,
 				beforeTurnMove: 5,
 				revivalblessing: 6,

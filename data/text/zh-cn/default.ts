@@ -145,6 +145,7 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 		teamSoFar: null, // NEEDS TRANSLATION
 		waitingOpponent: null, // NEEDS TRANSLATION
 		cantSwitchTrapped: null, // NEEDS TRANSLATION
+		conversionMove: null, // NEEDS TRANSLATION
 		zEffectClearNegativeBoost: null, // NEEDS TRANSLATION
 		zEffectCrit2: null, // NEEDS TRANSLATION
 		zEffectHeal: null, // NEEDS TRANSLATION

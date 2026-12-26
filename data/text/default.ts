@@ -145,6 +145,7 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 		teamSoFar: "Team so far",
 		waitingOpponent: "Waiting for opponent...",
 		cantSwitchTrapped: "You're **trapped** and cannot switch!",
+		conversionMove: "Which move should **{POKEMON}** convert into?",
 
 		notifyMoveTitle: "Your move!",
 		notifyMove: "Move in your battle",
