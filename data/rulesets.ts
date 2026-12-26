@@ -6,11 +6,6 @@ import type { Learnset } from "../sim/dex-species";
 export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 
 	// Custom rules
-	anyhiddenpower: {
-		effectType: 'ValidatorRule',
-		name: 'Any Hidden Power',
-		desc: "Allows any Hidden Power type without IV restrictions.",
-	},
 
 	// Rulesets
 	///////////////////////////////////////////////////////////////////

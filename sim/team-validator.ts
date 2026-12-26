@@ -742,7 +742,11 @@ export class TeamValidator {
 		}
 		if (set.hpType) {
 			const type = dex.types.get(set.hpType);
-			if (!type.exists || ['normal', 'fairy', 'stellar'].includes(type.id)) {
+			const hiddenPowerTypes = dex.hiddenPower?.types;
+			const invalidType = hiddenPowerTypes ?
+				!hiddenPowerTypes.includes(type.name) :
+				['normal', 'fairy', 'stellar'].includes(type.id);
+			if (!type.exists || invalidType) {
 				problems.push(`${name}'s Hidden Power type (${set.hpType}) is invalid.`);
 			} else {
 				set.hpType = type.name;
@@ -1233,6 +1237,13 @@ export class TeamValidator {
 				set.ivs = TeamValidator.fillStats(dex.types.get(set.hpType).HPivs, 31);
 			}
 		}
+		if (!set.hpType && dex.hiddenPower) {
+			// mods with their own Hidden Power model can have type-fixed Hidden Power moves
+			const hpMove = set.moves.map(m => dex.moves.get(m)).find(
+				m => m.id.startsWith('hiddenpower') && m.type !== 'Normal'
+			);
+			if (hpMove) set.hpType = hpMove.type;
+		}
 		if (!set.hpType && set.moves.some(m => dex.moves.get(m).id === 'hiddenpower')) {
 			set.hpType = dex.getHiddenPower(set.ivs).type;
 		}
@@ -1244,7 +1255,9 @@ export class TeamValidator {
 			'Manaphy', 'Cosmog', 'Cosmoem', 'Solgaleo', 'Lunala',
 		].includes(species.baseSpecies);
 		const diancieException = species.name === 'Diancie' && !set.shiny;
-		const has3PerfectIVs = setSources.minSourceGen() >= 6 && isLegendary && !diancieException;
+		// Mods whose IVs cap below 31 (DV-based mods) can't have the 3 perfect IVs that Gen 6+
+		// legendaries come with, so the Gen 6+ legendary IV rules don't apply to them
+		const has3PerfectIVs = dex.maxIV >= 31 && setSources.minSourceGen() >= 6 && isLegendary && !diancieException;
 
 		if (set.hpType === 'Fighting' && ruleTable.has('obtainablemisc')) {
 			if (has3PerfectIVs) {
@@ -1280,7 +1293,11 @@ export class TeamValidator {
 				problems.push(`${name} has Hidden Power ${set.hpType}, but its IVs are for Hidden Power ${ivHpType}.`);
 			}
 		} else if (set.hpType) {
-			if (!ruleTable.has('anyhiddenpower') && !this.possibleBottleCapHpType(set.hpType, set.ivs)) {
+			const achievable = dex.hiddenPower?.achievable;
+			const possible = achievable ?
+				achievable.call(dex, set.hpType, set.ivs) :
+				this.possibleBottleCapHpType(set.hpType, set.ivs);
+			if (!possible) {
 				problems.push(`${name} has Hidden Power ${set.hpType}, but its IVs don't allow this even with (Bottle Cap) Hyper Training.`);
 			}
 		}

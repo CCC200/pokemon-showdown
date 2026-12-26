@@ -394,20 +394,39 @@ interface ModdedField extends Partial<Field> {
 	) => boolean;
 }
 
+/**
+ * Overrides the Hidden Power model of a mod, for mods where Hidden Power doesn't follow the
+ * IV rules of the mainline games (DVs, Hyper Training that leaves DVs alone, ...).
+ */
+interface ModdedHiddenPowerModel {
+	/** Legal Hidden Power types. Defaults to every type except Normal, Fairy and Stellar. */
+	types?: string[];
+	/** Type and power of a set's IVs. Defaults to `Dex#getHiddenPower`. */
+	fromIVs?: (this: ModdedDex, ivs: StatsTable) => { type: string, power: number };
+	/** Whether a set's IVs can have this Hidden Power type (replaces the Bottle Cap check). */
+	achievable?: (this: ModdedDex, hpType: string, ivs: StatsTable) => boolean;
+}
+
 interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	inherit?: string;
 	teambuilderConfig?: {
 		/** Generation used for battle graphics (sprites, backgrounds, scaling) */
-		graphicsGen?: number;
+		graphicsGen?: number,
 		/** Maximum IV value allowed for each stat (0-31) */
-		maxIV?: number;
-		disableTeraTypes?: boolean;
+		maxIV?: number,
+		/**
+		 * Hidden Power's type comes from DVs instead of the mainline IV table, and a DV at the
+		 * cap can have been Hyper Trained from any DV (so it counts as either parity).
+		 * Teambuilders use this to pick DVs for a Hidden Power type.
+		 */
+		hiddenPowerDVs?: boolean,
+		disableTeraTypes?: boolean,
 		/** Only items explicitly defined in this mod's own data are legal */
-		excludeStandardItems?: boolean;
+		excludeStandardItems?: boolean,
 		/** Only species explicitly defined in this mod's own data are legal */
-		excludeStandardDex?: boolean;
+		excludeStandardDex?: boolean,
 		/** Only moves explicitly defined in this mod's own data are legal */
-		excludeStandardMoves?: boolean;
+		excludeStandardMoves?: boolean,
 	};
 	actions?: ModdedBattleActions;
 	pokemon?: ModdedBattlePokemon;
@@ -428,6 +447,7 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	endTurn?: (this: Battle) => void;
 	runAction?: (this: Battle, action: Action) => void;
 	statModify?: (this: Battle, baseStats: StatsTable, set: PokemonSet, statName: StatID) => number;
+	hiddenPower?: ModdedHiddenPowerModel;
 	start?: (this: Battle) => void;
 	runPickTeam?: () => void;
 	suppressingWeather?: (this: Battle) => boolean;

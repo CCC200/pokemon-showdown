@@ -3,6 +3,7 @@ import { toID } from '../../../sim/dex';
 import type { Pokemon } from '../../../sim/pokemon';
 import type { ChoiceRequest, ConversionMoveData, ConversionRequest, Side } from '../../../sim/side';
 import { getPolishedConfusionDamage, getPolishedDamage } from './damage';
+import { canHaveHiddenPowerType, POLISHED_HP_TYPES, polishedHiddenPower } from './hiddenpower';
 import { polishedStat } from './stats';
 
 type ConversionBattle = Battle & { pendingConversion?: Pokemon | null };
@@ -89,6 +90,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	teambuilderConfig: {
 		graphicsGen: 2,
 		maxIV: 15,
+		hiddenPowerDVs: true,
 		disableTeraTypes: true,
 		excludeStandardItems: true,
 		excludeStandardDex: true,
@@ -109,6 +111,18 @@ export const Scripts: ModdedBattleScriptsData = {
 	// Polished Crystal's stat formula; see ./stats.ts
 	statModify(baseStats, set, statName) {
 		return polishedStat(baseStats, set, statName, this.dex.natures.get(set.nature), this.dex.maxIV);
+	},
+
+	// Polished Crystal's Hidden Power type comes from the DVs, and Hyper Training lets a DV
+	// sit at 15 without changing it; see ./hiddenpower.ts
+	hiddenPower: {
+		types: POLISHED_HP_TYPES,
+		fromIVs(ivs) {
+			return polishedHiddenPower(ivs);
+		},
+		achievable(hpType, ivs) {
+			return canHaveHiddenPowerType(hpType, ivs, this.maxIV);
+		},
 	},
 
 	getRequests(type: RequestState) {

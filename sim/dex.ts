@@ -218,6 +218,11 @@ export class ModdedDex {
 		return !!this.teambuilderConfig?.disableTeraTypes;
 	}
 
+	/** Hidden Power model overrides for this mod, if any (see ModdedHiddenPowerModel). */
+	get hiddenPower(): ModdedHiddenPowerModel | undefined {
+		return (this.data.Scripts as ModdedBattleScriptsData).hiddenPower;
+	}
+
 	get maxIV(): number {
 		const maxIV = this.teambuilderConfig?.maxIV;
 		if (typeof maxIV !== 'number') return 31;
@@ -374,6 +379,8 @@ export class ModdedDex {
 	}
 
 	getHiddenPower(ivs: StatsTable) {
+		const modHiddenPower = this.hiddenPower?.fromIVs;
+		if (modHiddenPower) return modHiddenPower.call(this, ivs);
 		const hpTypes = [
 			'Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel',
 			'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark',
