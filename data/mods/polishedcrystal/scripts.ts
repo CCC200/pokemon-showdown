@@ -3,6 +3,7 @@ import { toID } from '../../../sim/dex';
 import type { Pokemon } from '../../../sim/pokemon';
 import type { ChoiceRequest, ConversionMoveData, ConversionRequest, Side } from '../../../sim/side';
 import { getPolishedConfusionDamage, getPolishedDamage } from './damage';
+import { polishedStat } from './stats';
 
 type ConversionBattle = Battle & { pendingConversion?: Pokemon | null };
 
@@ -103,6 +104,11 @@ export const Scripts: ModdedBattleScriptsData = {
 		getConfusionDamage(pokemon, basePower) {
 			return getPolishedConfusionDamage(this, pokemon, basePower);
 		},
+	},
+
+	// Polished Crystal's stat formula; see ./stats.ts
+	statModify(baseStats, set, statName) {
+		return polishedStat(baseStats, set, statName, this.dex.natures.get(set.nature), this.dex.maxIV);
 	},
 
 	getRequests(type: RequestState) {
