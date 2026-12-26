@@ -19,6 +19,41 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		contestType: "Clever",
 	},
 	// Updated moves
+	acrobatics: {
+		inherit: true,
+		// Polished doubles the final damage instead of the base power; see ./damage.ts
+		basePowerCallback: undefined,
+	},
+	avalanche: {
+		inherit: true,
+		// Polished doubles the final damage instead of the base power; see ./damage.ts
+		basePowerCallback: undefined,
+	},
+	facade: {
+		inherit: true,
+		// Polished doubles the final damage instead of the base power; see ./damage.ts
+		onBasePower: undefined,
+	},
+	hex: {
+		inherit: true,
+		// Polished doubles the final damage instead of the base power; see ./damage.ts
+		basePowerCallback: undefined,
+	},
+	knockoff: {
+		inherit: true,
+		// Polished multiplies the final damage by 1.5 after the damage roll; see ./damage.ts
+		onBasePower: undefined,
+	},
+	pursuit: {
+		inherit: true,
+		// Polished doubles the final damage after the damage roll; see ./damage.ts
+		basePowerCallback: undefined,
+	},
+	venoshock: {
+		inherit: true,
+		// Polished doubles the final damage instead of the base power; see ./damage.ts
+		onBasePower: undefined,
+	},
 	blizzard: {
 		inherit: true,
 		desc: "Has a 10% chance to freeze the target. If the weather is Hail, this move does not check accuracy.",
@@ -230,9 +265,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	substitute: {
 		inherit: true,
 	},
-	facade: {
-		inherit: true,
-	},
 	rest: {
 		inherit: true,
 	},
@@ -279,9 +311,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	icepunch: {
-		inherit: true,
-	},
-	knockoff: {
 		inherit: true,
 	},
 	seismictoss: {
@@ -413,9 +442,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	foresight: {
 		inherit: true,
 	},
-	pursuit: {
-		inherit: true,
-	},
 	scratch: {
 		inherit: true,
 	},
@@ -435,9 +461,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	doubleslap: {
-		inherit: true,
-	},
-	acrobatics: {
 		inherit: true,
 	},
 	nastyplot: {
@@ -584,9 +607,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	haze: {
 		inherit: true,
 	},
-	venoshock: {
-		inherit: true,
-	},
 	gigadrain: {
 		inherit: true,
 	},
@@ -684,9 +704,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	hail: {
-		inherit: true,
-	},
-	avalanche: {
 		inherit: true,
 	},
 	aquajet: {
@@ -825,9 +842,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	rockblast: {
-		inherit: true,
-	},
-	hex: {
 		inherit: true,
 	},
 	superfang: {

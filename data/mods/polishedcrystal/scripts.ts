@@ -2,6 +2,7 @@ import type { RequestState } from '../../../sim/battle';
 import { toID } from '../../../sim/dex';
 import type { Pokemon } from '../../../sim/pokemon';
 import type { ChoiceRequest, ConversionMoveData, ConversionRequest, Side } from '../../../sim/side';
+import { getPolishedConfusionDamage, getPolishedDamage } from './damage';
 
 type ConversionBattle = Battle & { pendingConversion?: Pokemon | null };
 
@@ -91,6 +92,17 @@ export const Scripts: ModdedBattleScriptsData = {
 		excludeStandardItems: true,
 		excludeStandardDex: true,
 		excludeStandardMoves: true,
+	},
+
+	actions: {
+		inherit: true,
+		// Polished Crystal's integer damage formula; see ./damage.ts
+		getDamage(source, target, move, suppressMessages = false) {
+			return getPolishedDamage(this, source, target, move, suppressMessages);
+		},
+		getConfusionDamage(pokemon, basePower) {
+			return getPolishedConfusionDamage(this, pokemon, basePower);
+		},
 	},
 
 	getRequests(type: RequestState) {

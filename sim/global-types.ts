@@ -268,6 +268,9 @@ interface ModdedBattleActions {
 	getDamage?: (
 		this: BattleActions, pokemon: Pokemon, target: Pokemon, move: string | number | ActiveMove, suppressMessages: boolean
 	) => number | undefined | null | false;
+	getConfusionDamage?: (
+		this: BattleActions, pokemon: Pokemon, basePower: number
+	) => number;
 	modifyDamage?: (
 		this: BattleActions, baseDamage: number, pokemon: Pokemon, target: Pokemon, move: ActiveMove, suppressMessages?: boolean
 	) => void;
