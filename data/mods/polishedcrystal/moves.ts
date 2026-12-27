@@ -212,6 +212,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		type: "Normal",
 	},
+	ironhead: {
+		inherit: true,
+		secondary: {
+			chance: 20,
+			volatileStatus: 'flinch',
+		},
+	},
 	irontail: {
 		inherit: true,
 		accuracy: 80,
@@ -240,9 +247,34 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		pp: 20,
 	},
+	moonblast: {
+		inherit: true,
+		secondary: {
+			chance: 10,
+			boosts: {
+				spa: -1,
+			},
+		},
+	},
 	rockblast: {
 		inherit: true,
 		pp: 25,
+	},
+	xscissor: {
+		inherit: true,
+		critRatio: 2,
+	},
+	dragonclaw: {
+		inherit: true,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
+	},
+	metalclaw: {
+		inherit: true,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
+	},
+	shadowclaw: {
+		inherit: true,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
 	},
 	// IMPORTED MOVES
 	// Available moves with no changes
@@ -405,9 +437,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	bravebird: {
 		inherit: true,
 	},
-	ironhead: {
-		inherit: true,
-	},
 	hyperbeam: {
 		inherit: true,
 	},
@@ -415,9 +444,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	gigaimpact: {
-		inherit: true,
-	},
-	dragonclaw: {
 		inherit: true,
 	},
 	bulldoze: {
@@ -499,9 +525,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	waterpulse: {
-		inherit: true,
-	},
-	shadowclaw: {
 		inherit: true,
 	},
 	uturn: {
@@ -681,9 +704,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	pinmissile: {
 		inherit: true,
 	},
-	xscissor: {
-		inherit: true,
-	},
 	swordsdance: {
 		inherit: true,
 	},
@@ -774,9 +794,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	disarmingvoice: {
 		inherit: true,
 	},
-	moonblast: {
-		inherit: true,
-	},
 	leechseed: {
 		inherit: true,
 	},
@@ -829,9 +846,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	smokescreen: {
-		inherit: true,
-	},
-	metalclaw: {
 		inherit: true,
 	},
 	slash: {

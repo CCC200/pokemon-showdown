@@ -18,10 +18,6 @@ export const Items: {[k: string]: ModdedItemData} = {
             }
         },
     },
-    pinkbow: {
-        inherit: true,
-        shortDesc: "Holder's Normal-type attacks have 1.1x power.",
-    },
     metalpowder: {
         inherit: true,
         shortDesc: "If held by a Ditto, its Defense is doubled, even while Transformed.",
@@ -406,6 +402,9 @@ export const Items: {[k: string]: ModdedItemData} = {
         inherit: true,
     },
     bignugget: {
+        inherit: true,
+    },
+    fairyfeather: {
         inherit: true,
     },
 };
