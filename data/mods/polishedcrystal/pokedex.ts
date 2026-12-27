@@ -3,29 +3,35 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 25, atk: 20, def: 15, spa: 105, spd: 55, spe: 90},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Synchronize", 1: "Magic Guard", H: "Trace"},
 	},
 	aerodactyl: {
 		inherit: true,
 		baseStats: {hp: 80, atk: 105, def: 65, spa: 60, spd: 75, spe: 130},
 		types: ["Rock", "Flying"],
+		// Abilities update
 		abilities: {0: "Rock Head", 1: "Unnerve", H: "Tough Claws"},
 	},
 	aipom: {
 		inherit: true,
+		// BST update
 		baseStats: {hp: 55, atk: 70, def: 55, spa: 40, spd: 55, spe: 80},
 		types: ["Normal"],
 		abilities: {0: "Run Away", 1: "Pickup", H: "Skill Link"},
 	},
 	alakazam: {
 		inherit: true,
-		baseStats: {hp: 55, atk: 50, def: 45, spa: 135, spd: 95, spe: 120},
+		// BST update
+		baseStats: {hp: 65, atk: 50, def: 45, spa: 135, spd: 95, spe: 120},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Synchronize", 1: "Magic Guard", H: "Trace"},
 	},
 	ambipom: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 100, def: 66, spa: 60, spd: 66, spe: 115},
+		// BST update
+		baseStats: {hp: 75, atk: 105, def: 66, spa: 68, spd: 66, spe: 115},
 		types: ["Normal"],
 		abilities: {0: "Technician", 1: "Pickup", H: "Skill Link"},
 	},
@@ -35,6 +41,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 95, atk: 75, def: 90, spa: 125, spd: 95, spe: 65},
 		// Types update
 		types: ["Electric", "Dragon"],
+		// Abilities update
 		abilities: {0: "Static", H: "Mold Breaker"},
 	},
 	annihilape: {
@@ -46,7 +53,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	arbok: {
 		inherit: true,
-		baseStats: {hp: 60, atk: 95, def: 69, spa: 65, spd: 79, spe: 80},
+		// BST update
+		baseStats: {hp: 60, atk: 110, def: 70, spa: 55, spd: 80, spe: 80},
 		types: ["Poison"],
 		abilities: {0: "Intimidate", 1: "Shed Skin", H: "Unnerve"},
 		cosmeticFormes: ["Arbok-Kanto", "Arbok-Agatha", "Arbok-Ariana", "Arbok-Koga"],
@@ -61,13 +69,14 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	arcanine: {
 		inherit: true,
 		baseStats: {hp: 90, atk: 110, def: 80, spa: 100, spd: 80, spe: 95},
-		types: ["Fire"],
+		// Types update
+		types: ["Fire", "Normal"],
 		abilities: {0: "Intimidate", 1: "Flash Fire", H: "Justified"},
 	},
 	ariados: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 70, atk: 90, def: 70, spa: 60, spd: 70, spe: 80},
+		baseStats: {hp: 70, atk: 90, def: 70, spa: 60, spd: 70, spe: 90},
 		// Types update
 		types: ["Bug", "Dark"],
 		abilities: {0: "Swarm", 1: "Insomnia", H: "Sniper"},
@@ -108,8 +117,9 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	beedrill: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 65, atk: 100, def: 40, spa: 45, spd: 90, spe: 115},
+		baseStats: {hp: 65, atk: 105, def: 50, spa: 55, spd: 90, spe: 85},
 		types: ["Bug", "Poison"],
+		// Abilities update
 		abilities: {0: "Swarm", 1: "Sniper", H: "Adaptability"},
 	},
 	bellossom: {
@@ -129,20 +139,24 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	blastoise: {
 		inherit: true,
-		baseStats: {hp: 79, atk: 83, def: 100, spa: 85, spd: 105, spe: 78},
+		// BST update
+		baseStats: {hp: 79, atk: 83, def: 100, spa: 90, spd: 105, spe: 78},
 		// Types update
 		types: ["Water", "Steel"],
+		// Abilities update
 		abilities: {0: "Torrent", 1: "Rain Dish", H: "Mega Launcher"},
 	},
 	blissey: {
 		inherit: true,
 		baseStats: {hp: 255, atk: 10, def: 10, spa: 75, spd: 135, spe: 55},
 		types: ["Normal"],
+		// Abilities update
 		abilities: {0: "Natural Cure", 1: "Serene Grace"},
 	},
 	bonsly: {
 		inherit: true,
-		baseStats: {hp: 50, atk: 80, def: 95, spa: 10, spd: 45, spe: 10},
+		// BST update
+		baseStats: {hp: 60, atk: 85, def: 100, spa: 10, spd: 60, spe: 10},
 		types: ["Rock"],
 		abilities: {0: "Sturdy", 1: "Rock Head", H: "Rattled"},
 	},
@@ -150,12 +164,13 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45},
 		types: ["Grass", "Poison"],
+		// Abilities update
 		abilities: {0: "Overgrow", 1: "Chlorophyll", H: "Effect Spore"},
 	},
 	butterfree: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 60, atk: 45, def: 50, spa: 110, spd: 110, spe: 80},
+		baseStats: {hp: 65, atk: 45, def: 60, spa: 100, spd: 90, spe: 90},
 		// Types update
 		types: ["Bug", "Psychic"],
 		// Abilities update
@@ -179,12 +194,13 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 250, atk: 5, def: 5, spa: 35, spd: 105, spe: 50},
 		types: ["Normal"],
+		// Abilities update
 		abilities: {0: "Natural Cure", 1: "Serene Grace"},
 	},
 	charizard: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 78, atk: 94, def: 78, spa: 99, spd: 85, spe: 100},
+		baseStats: {hp: 75, atk: 101, def: 75, spa: 109, spd: 75, spe: 100},
 		// Types update
 		types: ["Fire", "Dragon"],
 		// Abilities update
@@ -194,12 +210,14 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65},
 		types: ["Fire"],
+		// Abilities update
 		abilities: {0: "Blaze", 1: "Solar Power", H: "Flame Body"},
 	},
 	charmeleon: {
 		inherit: true,
 		baseStats: {hp: 58, atk: 64, def: 58, spa: 80, spd: 65, spe: 80},
 		types: ["Fire"],
+		// Abilities update
 		abilities: {0: "Blaze", 1: "Solar Power", H: "Flame Body"},
 	},
 	chikorita: {
@@ -225,12 +243,14 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 70, atk: 45, def: 48, spa: 60, spd: 65, spe: 35},
 		types: ["Fairy"],
+		// Abilities update
 		abilities: {0: "Cute Charm", 1: "Magic Guard"},
 	},
 	cleffa: {
 		inherit: true,
 		baseStats: {hp: 50, atk: 25, def: 28, spa: 45, spd: 55, spe: 15},
 		types: ["Fairy"],
+		// Abilities update
 		abilities: {0: "Cute Charm", 1: "Magic Guard"},
 	},
 	clodsire: {
@@ -297,7 +317,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	delibird: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 55, atk: 85, def: 55, spa: 95, spd: 55, spe: 105},
+		baseStats: {hp: 55, atk: 85, def: 65, spa: 85, spd: 65, spe: 85},
 		types: ["Ice", "Flying"],
 		abilities: {0: "Vital Spirit", 1: "Hustle", H: "Insomnia"},
 	},
@@ -366,16 +386,19 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	drowzee: {
 		inherit: true,
-		baseStats: {hp: 60, atk: 48, def: 45, spa: 43, spd: 90, spe: 42},
+		// BST update
+		baseStats: {hp: 70, atk: 48, def: 45, spa: 45, spd: 90, spe: 42},
 		types: ["Psychic"],
-		abilities: {0: "Insomnia", 1: "Forewarn", H: "Inner Focus"},
+		// Abilities update
+		abilities: {0: "Insomnia", 1: "Bad Dreams", H: "Inner Focus"},
 	},
 	dudunsparce: {
 		inherit: true,
 		baseStats: {hp: 125, atk: 100, def: 80, spa: 85, spd: 75, spe: 55},
 		// Types update
 		types: ["Normal", "Dragon"],
-		abilities: {0: "Serene Grace", 1: "Run Away", H: "Rattled"},
+		// Abilities update
+		abilities: {0: "Serene Grace", 1: "Run Away", H: "Sand Stream"},
 		cosmeticFormes: ["Dudunsparce-Three-Segment"],
 		formeOrder: ["Dudunsparce", "Dudunsparce-Three-Segment"],
 	},
@@ -492,7 +515,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	farigiraf: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 120, atk: 90, def: 70, spa: 120, spd: 70, spe: 70},
+		baseStats: {hp: 120, atk: 95, def: 70, spa: 115, spd: 70, spe: 70},
 		// Types update
 		types: ["Psychic", "Dark"],
 		abilities: {0: "Cud Chew", 1: "Armor Tail", H: "Sap Sipper"},
@@ -500,13 +523,14 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	fearow: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 75, atk: 99, def: 65, spa: 66, spd: 66, spe: 101},
+		baseStats: {hp: 85, atk: 95, def: 80, spa: 61, spd: 64, spe: 100},
 		types: ["Normal", "Flying"],
 		abilities: {0: "Keen Eye", H: "Sniper"},
 	},
 	feraligatr: {
 		inherit: true,
-		baseStats: {hp: 85, atk: 105, def: 100, spa: 79, spd: 83, spe: 78},
+		// BST update
+		baseStats: {hp: 85, atk: 110, def: 100, spa: 69, spd: 83, spe: 88},
 		// Types update
 		types: ["Water", "Dark"],
 		// Abilities update
@@ -515,14 +539,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	flaaffy: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 70, atk: 60, def: 60, spa: 85, spd: 65, spe: 50},
+		baseStats: {hp: 75, atk: 55, def: 60, spa: 85, spd: 65, spe: 50},
 		types: ["Electric"],
 		// Abilities update
-		abilities: {0: "Static", H: "Motor Drive"},
+		abilities: {0: "Static", 1: "Fluffy", H: "Motor Drive"},
 	},
 	flareon: {
 		inherit: true,
-		baseStats: {hp: 65, atk: 130, def: 60, spa: 95, spd: 110, spe: 65},
+		// BST update
+		baseStats: {hp: 65, atk: 130, def: 60, spa: 65, spd: 110, spe: 95},
 		types: ["Fire"],
 		// Abilities update
 		abilities: {0: "Flash Fire", 1: "Drought", H: "Guts"},
@@ -536,7 +561,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	furret: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 85, atk: 86, def: 64, spa: 45, spd: 55, spe: 108},
+		baseStats: {hp: 90, atk: 85, def: 65, spa: 45, spd: 55, spe: 105},
 		types: ["Normal"],
 		abilities: {0: "Run Away", 1: "Keen Eye", H: "Frisk"},
 	},
@@ -548,7 +573,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	gengar: {
 		inherit: true,
-		baseStats: {hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110},
+		// BST update
+		baseStats: {hp: 65, atk: 60, def: 70, spa: 130, spd: 75, spe: 110},
 		types: ["Ghost", "Poison"],
 		// Abilities update
 		abilities: {0: "Cursed Body", 1: "Levitate", H: "Shadow Tag"},
@@ -568,14 +594,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	girafarig: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 70, atk: 80, def: 65, spa: 100, spd: 65, spe: 95},
+		baseStats: {hp: 70, atk: 85, def: 65, spa: 95, spd: 65, spe: 95},
 		// Types update
 		types: ["Psychic", "Dark"],
 		abilities: {0: "Inner Focus", 1: "Early Bird", H: "Sap Sipper"},
 	},
 	glaceon: {
 		inherit: true,
-		baseStats: {hp: 65, atk: 60, def: 110, spa: 130, spd: 95, spe: 65},
+		// BST update
+		baseStats: {hp: 65, atk: 60, def: 110, spa: 130, spd: 65, spe: 95},
 		types: ["Ice"],
 		// Abilities update
 		abilities: {0: "Snow Cloak", 1: "Snow Warning", H: "Ice Body"},
@@ -607,8 +634,10 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	goldeen: {
 		inherit: true,
-		baseStats: {hp: 45, atk: 67, def: 60, spa: 35, spd: 50, spe: 63},
-		types: ["Water"],
+		// BST update
+		baseStats: {hp: 45, atk: 67, def: 60, spa: 35, spd: 50, spe: 73},
+		// Types update
+		types: ["Water", "Normal"],
 		abilities: {0: "Swift Swim", 1: "Water Veil", H: "Lightning Rod"},
 	},
 	golduck: {
@@ -620,13 +649,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	golemalola: {
 		inherit: true,
-		baseStats: {hp: 80, atk: 120, def: 130, spa: 55, spd: 65, spe: 45},
+		// BST update
+		baseStats: {hp: 90, atk: 120, def: 130, spa: 55, spd: 65, spe: 50},
 		types: ["Rock", "Electric"],
 		abilities: {0: "Magnet Pull", 1: "Sturdy", H: "Galvanize"},
 	},
 	golem: {
 		inherit: true,
-		baseStats: {hp: 80, atk: 120, def: 130, spa: 55, spd: 65, spe: 45},
+		// BST update
+		baseStats: {hp: 90, atk: 120, def: 130, spa: 55, spd: 65, spe: 50},
 		types: ["Rock", "Ground"],
 		abilities: {0: "Rock Head", 1: "Sturdy", H: "Sand Veil"},
 	},
@@ -652,6 +683,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 80, atk: 80, def: 50, spa: 40, spd: 50, spe: 25},
 		types: ["Poison", "Dark"],
+		// Abilities update
 		abilities: {0: "Poison Touch", 1: "Gluttony", H: "Corrosion"},
 	},
 	grimer: {
@@ -669,13 +701,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	growlithe: {
 		inherit: true,
 		baseStats: {hp: 55, atk: 70, def: 45, spa: 70, spd: 50, spe: 60},
-		types: ["Fire"],
+		// Types update
+		types: ["Fire", "Normal"],
 		abilities: {0: "Intimidate", 1: "Flash Fire", H: "Justified"},
 	},
 	gyarados: {
 		inherit: true,
 		baseStats: {hp: 95, atk: 125, def: 79, spa: 60, spd: 100, spe: 81},
 		types: ["Water", "Flying"],
+		// Abilities update
 		abilities: {0: "Intimidate", 1: "Moxie", H: "Mold Breaker"},
 		cosmeticFormes: ["Gyarados-Red"],
 		formeOrder: ["Gyarados", "Gyarados-Red"],
@@ -684,6 +718,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 100, atk: 5, def: 5, spa: 15, spd: 65, spe: 30},
 		types: ["Normal"],
+		// Abilities update
 		abilities: {0: "Natural Cure", 1: "Serene Grace"},
 	},
 	haunter: {
@@ -696,6 +731,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 80, atk: 125, def: 75, spa: 40, spd: 95, spe: 85},
 		types: ["Bug", "Fighting"],
+		// Abilities update
 		abilities: {0: "Moxie", 1: "Guts", H: "Skill Link"},
 	},
 	hitmonchan: {
@@ -738,9 +774,11 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	hoppip: {
 		inherit: true,
-		baseStats: {hp: 35, atk: 35, def: 40, spa: 35, spd: 55, spe: 50},
+		// BST update
+		baseStats: {hp: 35, atk: 35, def: 40, spa: 45, spd: 55, spe: 70},
 		types: ["Grass", "Flying"],
-		abilities: {0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator"},
+		// Abilities update
+		abilities: {0: "Chlorophyll", 1: "Wind Rider", H: "Infiltrator"},
 	},
 	horsea: {
 		inherit: true,
@@ -752,6 +790,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 75, atk: 90, def: 50, spa: 110, spd: 80, spe: 95},
 		types: ["Dark", "Fire"],
+		// Abilities update
 		abilities: {0: "Early Bird", 1: "Flash Fire", H: "Solar Power"},
 	},
 	houndour: {
@@ -762,9 +801,11 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	hypno: {
 		inherit: true,
-		baseStats: {hp: 85, atk: 73, def: 70, spa: 73, spd: 115, spe: 67},
+		// BST update
+		baseStats: {hp: 92, atk: 73, def: 70, spa: 73, spd: 115, spe: 62},
 		types: ["Psychic"],
-		abilities: {0: "Insomnia", 1: "Forewarn", H: "Inner Focus"},
+		// Abilities update
+		abilities: {0: "Insomnia", 1: "Bad Dreams", H: "Inner Focus"},
 	},
 	igglybuff: {
 		inherit: true,
@@ -777,11 +818,13 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 60, atk: 62, def: 63, spa: 80, spd: 80, spe: 60},
 		types: ["Grass", "Poison"],
+		// Abilities update
 		abilities: {0: "Overgrow", 1: "Chlorophyll", H: "Effect Spore"},
 	},
 	jigglypuff: {
 		inherit: true,
-		baseStats: {hp: 115, atk: 45, def: 20, spa: 45, spd: 25, spe: 20},
+		// BST update
+		baseStats: {hp: 115, atk: 35, def: 20, spa: 55, spd: 25, spe: 20},
 		types: ["Normal", "Fairy"],
 		// Abilities update
 		abilities: {0: "Cute Charm", 1: "Competitive", H: "Soundproof"},
@@ -796,14 +839,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	jumpluff: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 95, atk: 55, def: 70, spa: 55, spd: 95, spe: 110},
+		baseStats: {hp: 75, atk: 55, def: 70, spa: 75, spd: 95, spe: 110},
 		types: ["Grass", "Flying"],
-		abilities: {0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator"},
+		// Abilities update
+		abilities: {0: "Chlorophyll", 1: "Wind Rider", H: "Infiltrator"},
 	},
 	jynx: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 70, atk: 60, def: 40, spa: 120, spd: 100, spe: 95},
+		baseStats: {hp: 75, atk: 43, def: 65, spa: 120, spd: 96, spe: 96},
 		types: ["Ice", "Psychic"],
 		// Abilities update
 		abilities: {0: "Oblivious", 1: "Filter", H: "Dry Skin"},
@@ -824,6 +868,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 40, atk: 35, def: 30, spa: 120, spd: 70, spe: 105},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Synchronize", 1: "Magic Guard", H: "Trace"},
 	},
 	kakuna: {
@@ -853,7 +898,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	kleavor: {
 		inherit: true,
-		baseStats: {hp: 70, atk: 130, def: 95, spa: 45, spd: 75, spe: 85},
+		baseStats: {hp: 70, atk: 135, def: 95, spa: 45, spd: 70, spe: 85},
 		types: ["Bug", "Rock"],
 		abilities: {0: "Swarm", 1: "Sheer Force", H: "Sharpness"},
 	},
@@ -872,7 +917,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	lanturn: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 125, atk: 58, def: 58, spa: 86, spd: 86, spe: 67},
+		baseStats: {hp: 125, atk: 58, def: 58, spa: 91, spd: 86, spe: 67},
 		types: ["Water", "Electric"],
 		abilities: {0: "Volt Absorb", 1: "Illuminate", H: "Water Absorb"},
 	},
@@ -899,7 +944,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	ledian: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 55, atk: 95, def: 50, spa: 35, spd: 110, spe: 85},
+		baseStats: {hp: 60, atk: 95, def: 50, spa: 50, spd: 110, spe: 85},
 		// Types update
 		types: ["Bug", "Fighting"],
 		abilities: {0: "Swarm", 1: "Early Bird", H: "Iron Fist"},
@@ -907,7 +952,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	ledyba: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 40, atk: 40, def: 30, spa: 20, spd: 80, spe: 55},
+		baseStats: {hp: 40, atk: 50, def: 30, spa: 45, spd: 80, spe: 55},
 		types: ["Bug", "Flying"],
 		abilities: {0: "Swarm", 1: "Early Bird", H: "Rattled"},
 	},
@@ -933,7 +978,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	machamp: {
 		inherit: true,
-		baseStats: {hp: 90, atk: 130, def: 80, spa: 65, spd: 85, spe: 55},
+		// BST update
+		baseStats: {hp: 90, atk: 130, def: 80, spa: 65, spd: 85, spe: 60},
 		types: ["Fighting"],
 		abilities: {0: "Guts", 1: "No Guard", H: "Steadfast"},
 	},
@@ -959,7 +1005,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	magcargo: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 60, atk: 50, def: 135, spa: 115, spd: 115, spe: 30},
+		baseStats: {hp: 60, atk: 50, def: 140, spa: 110, spd: 110, spe: 30},
 		types: ["Fire", "Rock"],
 		abilities: {0: "Magma Armor", 1: "Flame Body", H: "Weak Armor"},
 	},
@@ -1032,14 +1078,16 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	mareep: {
 		inherit: true,
-		baseStats: {hp: 55, atk: 40, def: 40, spa: 65, spd: 45, spe: 35},
+		// BST update
+		baseStats: {hp: 55, atk: 40, def: 45, spa: 65, spd: 45, spe: 35},
 		types: ["Electric"],
 		// Abilities update
-		abilities: {0: "Static", H: "Motor Drive"},
+		abilities: {0: "Static", 1: "Fluffy", H: "Motor Drive"},
 	},
 	marill: {
 		inherit: true,
-		baseStats: {hp: 70, atk: 20, def: 50, spa: 20, spd: 50, spe: 40},
+		// BST update
+		baseStats: {hp: 70, atk: 20, def: 50, spa: 40, spd: 50, spe: 40},
 		types: ["Water", "Fairy"],
 		abilities: {0: "Thick Fat", 1: "Huge Power", H: "Sap Sipper"},
 	},
@@ -1059,27 +1107,33 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	meganium: {
 		inherit: true,
-		baseStats: {hp: 80, atk: 82, def: 100, spa: 83, spd: 100, spe: 80},
+		// BST update
+		baseStats: {hp: 80, atk: 82, def: 100, spa: 93, spd: 100, spe: 80},
 		// Types update
 		types: ["Grass", "Fairy"],
 		// Abilities update
-		abilities: {0: "Overgrow", 1: "Natural Cure", H: "Leaf Guard"},
+		abilities: {0: "Overgrow", 1: "Natural Cure", H: "Mega Sol"},
 	},
 	meowthalola: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 35, def: 35, spa: 50, spd: 40, spe: 90},
+		// BST update
+		baseStats: {hp: 40, atk: 35, def: 35, spa: 60, spd: 40, spe: 90},
 		types: ["Dark"],
+		// Abilities update
 		abilities: {0: "Pickup", 1: "Tough Claws", H: "Rattled"},
 	},
 	meowthgalar: {
 		inherit: true,
-		baseStats: {hp: 50, atk: 65, def: 65, spa: 40, spd: 40, spe: 40},
+		// BST update
+		baseStats: {hp: 50, atk: 65, def: 55, spa: 40, spd: 40, spe: 50},
 		types: ["Steel"],
+		// Abilities update
 		abilities: {0: "Battle Armor", 1: "Tough Claws", H: "Steely Spirit"},
 	},
 	meowth: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 45, def: 35, spa: 40, spd: 40, spe: 90},
+		// BST update
+		baseStats: {hp: 45, atk: 50, def: 35, spa: 40, spd: 40, spe: 90},
 		types: ["Normal"],
 		abilities: {0: "Pickup", 1: "Technician", H: "Unnerve"},
 	},
@@ -1110,12 +1164,14 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 106, atk: 110, def: 100, spa: 134, spd: 100, spe: 130},
 		// Types update
 		types: ["Psychic", "Steel"],
+		// Abilities update
 		abilities: {0: "Pressure", 1: "Insomnia", H: "Unnerve"},
 	},
 	mewtwo: {
 		inherit: true,
 		baseStats: {hp: 106, atk: 110, def: 90, spa: 154, spd: 90, spe: 130},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Pressure", 1: "Insomnia", H: "Unnerve"},
 		otherFormes: ["Mewtwo-Armored"],
 		formeOrder: ["Mewtwo", "Mewtwo-Armored"],
@@ -1128,7 +1184,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	mimejr: {
 		inherit: true,
-		baseStats: {hp: 20, atk: 25, def: 45, spa: 70, spd: 90, spe: 60},
+		// BST update
+		baseStats: {hp: 30, atk: 35, def: 45, spa: 80, spd: 95, spe: 65},
 		types: ["Psychic", "Fairy"],
 		abilities: {0: "Soundproof", 1: "Filter", H: "Technician"},
 	},
@@ -1161,13 +1218,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	mrmimegalar: {
 		inherit: true,
-		baseStats: {hp: 50, atk: 65, def: 65, spa: 90, spd: 90, spe: 100},
+		// BST update
+		baseStats: {hp: 50, atk: 70, def: 65, spa: 90, spd: 90, spe: 100},
 		types: ["Ice", "Psychic"],
 		abilities: {0: "Vital Spirit", 1: "Screen Cleaner", H: "Ice Body"},
 	},
 	mrmime: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 45, def: 65, spa: 100, spd: 120, spe: 90},
+		// BST update
+		baseStats: {hp: 40, atk: 35, def: 65, spa: 110, spd: 120, spe: 95},
 		types: ["Psychic", "Fairy"],
 		abilities: {0: "Soundproof", 1: "Filter", H: "Technician"},
 	},
@@ -1181,6 +1240,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 105, atk: 105, def: 75, spa: 65, spd: 100, spe: 50},
 		types: ["Poison", "Dark"],
+		// Abilities update
 		abilities: {0: "Poison Touch", 1: "Gluttony", H: "Corrosion"},
 	},
 	muk: {
@@ -1191,6 +1251,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	munchlax: {
 		inherit: true,
+		// BST update
 		baseStats: {hp: 135, atk: 85, def: 45, spa: 40, spd: 85, spe: 5},
 		types: ["Normal"],
 		abilities: {0: "Pickup", 1: "Thick Fat", H: "Gluttony"},
@@ -1209,13 +1270,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	nidoking: {
 		inherit: true,
-		baseStats: {hp: 81, atk: 102, def: 77, spa: 85, spd: 75, spe: 85},
+		// BST update
+		baseStats: {hp: 81, atk: 112, def: 77, spa: 85, spd: 75, spe: 85},
 		types: ["Poison", "Ground"],
 		abilities: {0: "Poison Point", 1: "Rivalry", H: "Sheer Force"},
 	},
 	nidoqueen: {
 		inherit: true,
-		baseStats: {hp: 90, atk: 92, def: 87, spa: 75, spd: 85, spe: 76},
+		// BST update
+		baseStats: {hp: 90, atk: 82, def: 87, spa: 95, spd: 85, spe: 76},
 		types: ["Poison", "Ground"],
 		abilities: {0: "Poison Point", 1: "Rivalry", H: "Sheer Force"},
 	},
@@ -1251,7 +1314,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	ninetales: {
 		inherit: true,
-		baseStats: {hp: 73, atk: 76, def: 75, spa: 81, spd: 100, spe: 100},
+		// BST update
+		baseStats: {hp: 73, atk: 67, def: 75, spa: 91, spd: 90, spe: 109},
 		// Types update
 		types: ["Fire", "Ghost"],
 		// Abilities update
@@ -1267,7 +1331,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	octillery: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 105, def: 75, spa: 105, spd: 75, spe: 45},
+		// BST update
+		baseStats: {hp: 75, atk: 110, def: 75, spa: 110, spd: 80, spe: 45},
 		// Types update
 		types: ["Water", "Fire"],
 		abilities: {0: "Suction Cups", 1: "Sniper", H: "Moody"},
@@ -1293,7 +1358,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	onix: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 35, atk: 80, def: 160, spa: 30, spd: 45, spe: 70},
+		baseStats: {hp: 55, atk: 65, def: 160, spa: 30, spd: 45, spe: 70},
 		types: ["Rock", "Ground"],
 		abilities: {0: "Rock Head", 1: "Sturdy", H: "Weak Armor"},
 	},
@@ -1312,27 +1377,31 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	parasect: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 60, atk: 115, def: 100, spa: 60, spd: 80, spe: 30},
+		baseStats: {hp: 60, atk: 115, def: 100, spa: 55, spd: 90, spe: 30},
 		types: ["Bug", "Grass"],
 		abilities: {0: "Effect Spore", 1: "Dry Skin", H: "Damp"},
 	},
 	perrserker: {
 		inherit: true,
-		baseStats: {hp: 70, atk: 110, def: 100, spa: 50, spd: 60, spe: 50},
+		// BST update
+		baseStats: {hp: 80, atk: 110, def: 100, spa: 50, spd: 60, spe: 60},
 		types: ["Steel"],
 		abilities: {0: "Battle Armor", 1: "Tough Claws", H: "Steely Spirit"},
 	},
 	persianalola: {
 		inherit: true,
-		baseStats: {hp: 65, atk: 60, def: 60, spa: 75, spd: 65, spe: 115},
+		// BST update
+		baseStats: {hp: 65, atk: 70, def: 60, spa: 85, spd: 65, spe: 115},
 		types: ["Dark"],
 		abilities: {0: "Fur Coat", 1: "Technician", H: "Rattled"},
 	},
 	persian: {
 		inherit: true,
-		baseStats: {hp: 65, atk: 70, def: 60, spa: 65, spd: 65, spe: 115},
+		// BST update
+		baseStats: {hp: 65, atk: 80, def: 60, spa: 75, spd: 65, spe: 115},
 		types: ["Normal"],
-		abilities: {0: "Limber", 1: "Technician", H: "Unnerve"},
+		// Abilities update
+		abilities: {0: "Super Luck", 1: "Technician", H: "Unnerve"},
 	},
 	phanpy: {
 		inherit: true,
@@ -1351,26 +1420,29 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	pidgeot: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 93, atk: 80, def: 75, spa: 90, spd: 70, spe: 102},
+		baseStats: {hp: 83, atk: 60, def: 70, spa: 115, spd: 70, spe: 101},
 		types: ["Normal", "Flying"],
+		// Abilities update
 		abilities: {0: "Keen Eye", 1: "Tangled Feet", H: "No Guard"},
 	},
 	pidgeotto: {
 		inherit: true,
-		baseStats: {hp: 63, atk: 60, def: 55, spa: 50, spd: 50, spe: 71},
+		// BST update
+		baseStats: {hp: 63, atk: 50, def: 50, spa: 65, spd: 50, spe: 71},
 		types: ["Normal", "Flying"],
 		abilities: {0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks"},
 	},
 	pidgey: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 45, def: 40, spa: 35, spd: 35, spe: 56},
+		// BST update
+		baseStats: {hp: 40, atk: 35, def: 35, spa: 50, spd: 35, spe: 56},
 		types: ["Normal", "Flying"],
 		abilities: {0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks"},
 	},
 	pikachu: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 35, atk: 65, def: 40, spa: 60, spd: 50, spe: 95},
+		baseStats: {hp: 40, atk: 60, def: 40, spa: 60, spd: 50, spe: 100},
 		types: ["Electric"],
 		abilities: {0: "Static", H: "Lightning Rod"},
 		cosmeticFormes: ["Pikachu-Chu-Chu", "Pikachu-Fly", "Pikachu-Pika", "Pikachu-Spark", "Pikachu-Surf"],
@@ -1397,7 +1469,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	politoed: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 90, atk: 75, def: 80, spa: 90, spd: 100, spe: 80},
+		baseStats: {hp: 90, atk: 75, def: 80, spa: 90, spd: 100, spe: 75},
 		// Types update
 		types: ["Water", "Grass"],
 		abilities: {0: "Water Absorb", 1: "Damp", H: "Drizzle"},
@@ -1417,7 +1489,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	poliwrath: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 90, atk: 95, def: 100, spa: 70, spd: 90, spe: 70},
+		baseStats: {hp: 90, atk: 105, def: 95, spa: 60, spd: 90, spe: 70},
 		types: ["Water", "Fighting"],
 		abilities: {0: "Water Absorb", 1: "Damp", H: "Swift Swim"},
 	},
@@ -1500,16 +1572,18 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	raichualola: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 60, atk: 95, def: 50, spa: 105, spd: 85, spe: 121},
+		baseStats: {hp: 60, atk: 95, def: 50, spa: 105, spd: 85, spe: 120},
 		types: ["Electric", "Psychic"],
+		// Abilities update
 		abilities: {0: "Static", H: "Motor Drive"},
 	},
 	raichu: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 60, atk: 100, def: 55, spa: 100, spd: 80, spe: 121},
+		baseStats: {hp: 60, atk: 100, def: 55, spa: 100, spd: 80, spe: 120},
 		types: ["Electric"],
-		abilities: {0: "Static", H: "Lightning Rod"},
+		// Abilities update
+		abilities: {0: "Static", 1: "Lightning Rod", H: "No Guard"},
 	},
 	raikou: {
 		inherit: true,
@@ -1527,21 +1601,20 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	rapidash: {
 		inherit: true,
 		baseStats: {hp: 65, atk: 100, def: 70, spa: 80, spd: 80, spe: 105},
-		// Types update
-		types: ["Fire", "Fairy"],
+		types: ["Fire"],
 		abilities: {0: "Run Away", 1: "Flash Fire", H: "Flame Body"},
 	},
 	raticatealola: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 85, atk: 81, def: 70, spa: 40, spd: 80, spe: 87},
+		baseStats: {hp: 80, atk: 82, def: 70, spa: 40, spd: 80, spe: 88},
 		types: ["Dark", "Normal"],
 		abilities: {0: "Gluttony", 1: "Hustle", H: "Thick Fat"},
 	},
 	raticate: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 65, atk: 91, def: 60, spa: 50, spd: 70, spe: 107},
+		baseStats: {hp: 60, atk: 92, def: 60, spa: 50, spd: 70, spe: 108},
 		types: ["Normal"],
 		abilities: {0: "Run Away", 1: "Guts", H: "Hustle"},
 	},
@@ -1590,25 +1663,29 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 50, atk: 75, def: 90, spa: 10, spd: 35, spe: 40},
 		types: ["Ice", "Steel"],
-		abilities: {0: "Snow Cloak", H: "Slush Rush"},
+		// Abilities update
+		abilities: {0: "Snow Cloak", 1: "Sharpness", H: "Slush Rush"},
 	},
 	sandshrew: {
 		inherit: true,
 		baseStats: {hp: 50, atk: 75, def: 85, spa: 20, spd: 30, spe: 40},
 		types: ["Ground"],
-		abilities: {0: "Sand Veil", H: "Sand Rush"},
+		// Abilities update
+		abilities: {0: "Sand Veil", 1: "Sharpness", H: "Sand Rush"},
 	},
 	sandslashalola: {
 		inherit: true,
 		baseStats: {hp: 75, atk: 100, def: 120, spa: 25, spd: 65, spe: 65},
 		types: ["Ice", "Steel"],
-		abilities: {0: "Snow Cloak", H: "Slush Rush"},
+		// Abilities update
+		abilities: {0: "Snow Cloak", 1: "Iron Barbs", H: "Slush Rush"},
 	},
 	sandslash: {
 		inherit: true,
 		baseStats: {hp: 75, atk: 100, def: 110, spa: 45, spd: 55, spe: 65},
 		types: ["Ground"],
-		abilities: {0: "Sand Veil", H: "Sand Rush"},
+		// Abilities update
+		abilities: {0: "Sand Veil", 1: "Sharpness", H: "Sand Rush"},
 	},
 	scizor: {
 		inherit: true,
@@ -1631,8 +1708,9 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	seaking: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 80, atk: 102, def: 65, spa: 65, spd: 80, spe: 88},
-		types: ["Water"],
+		baseStats: {hp: 80, atk: 112, def: 65, spa: 55, spd: 80, spe: 83},
+		// Types update
+		types: ["Water", "Normal"],
 		abilities: {0: "Swift Swim", 1: "Water Veil", H: "Lightning Rod"},
 	},
 	seel: {
@@ -1643,7 +1721,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	sentret: {
 		inherit: true,
-		baseStats: {hp: 35, atk: 46, def: 34, spa: 35, spd: 45, spe: 20},
+		// BST update
+		baseStats: {hp: 45, atk: 50, def: 35, spa: 35, spd: 45, spe: 70},
 		types: ["Normal"],
 		abilities: {0: "Run Away", 1: "Keen Eye", H: "Frisk"},
 	},
@@ -1676,9 +1755,10 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	skiploom: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 65, atk: 45, def: 50, spa: 45, spd: 65, spe: 80},
+		baseStats: {hp: 55, atk: 45, def: 50, spa: 55, spd: 65, spe: 90},
 		types: ["Grass", "Flying"],
-		abilities: {0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator"},
+		// Abilities update
+		abilities: {0: "Chlorophyll", 1: "Wind Rider", H: "Infiltrator"},
 	},
 	slowbrogalar: {
 		inherit: true,
@@ -1699,6 +1779,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		// BST update
 		baseStats: {hp: 95, atk: 65, def: 80, spa: 110, spd: 120, spe: 30},
 		types: ["Poison", "Psychic"],
+		// Abilities update
 		abilities: {0: "Gluttony", 1: "Own Tempo", H: "Regenerator"},
 	},
 	slowking: {
@@ -1722,7 +1803,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	slugma: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 40, def: 40, spa: 70, spd: 40, spe: 20},
+		// BST update
+		baseStats: {hp: 50, atk: 50, def: 50, spa: 80, spd: 50, spe: 20},
 		types: ["Fire"],
 		abilities: {0: "Magma Armor", 1: "Flame Body", H: "Weak Armor"},
 	},
@@ -1735,7 +1817,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	smoochum: {
 		inherit: true,
-		baseStats: {hp: 45, atk: 30, def: 15, spa: 85, spd: 65, spe: 65},
+		// BST update
+		baseStats: {hp: 50, atk: 35, def: 45, spa: 90, spd: 65, spe: 75},
 		types: ["Ice", "Psychic"],
 		// Abilities update
 		abilities: {0: "Oblivious", 1: "Filter", H: "Hydration"},
@@ -1743,6 +1826,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	sneaselhisui: {
 		inherit: true,
 		baseStats: {hp: 55, atk: 95, def: 55, spa: 35, spd: 75, spe: 115},
+		// Types update
 		types: ["Poison", "Fighting"],
 		abilities: {0: "Inner Focus", 1: "Keen Eye", H: "Pickpocket"},
 	},
@@ -1755,6 +1839,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	sneasler: {
 		inherit: true,
 		baseStats: {hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120},
+		// Types update
 		types: ["Poison", "Fighting"],
 		// Abilities update
 		abilities: {0: "Technician", 1: "Unburden", H: "Poison Touch"},
@@ -1773,13 +1858,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	spearow: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 60, def: 30, spa: 31, spd: 31, spe: 70},
+		// BST update
+		baseStats: {hp: 45, atk: 60, def: 35, spa: 31, spd: 31, spe: 70},
 		types: ["Normal", "Flying"],
 		abilities: {0: "Keen Eye", H: "Sniper"},
 	},
 	spinarak: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 60, def: 40, spa: 40, spd: 40, spe: 30},
+		// BST update
+		baseStats: {hp: 40, atk: 70, def: 40, spa: 45, spd: 40, spe: 50},
 		types: ["Bug", "Poison"],
 		abilities: {0: "Swarm", 1: "Insomnia", H: "Sniper"},
 	},
@@ -1787,6 +1874,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 44, atk: 48, def: 65, spa: 50, spd: 64, spe: 43},
 		types: ["Water"],
+		// Abilities update
 		abilities: {0: "Torrent", 1: "Rain Dish", H: "Shell Armor"},
 	},
 	stantler: {
@@ -1812,14 +1900,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	steelix: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 75, atk: 90, def: 200, spa: 55, spd: 65, spe: 30},
+		baseStats: {hp: 75, atk: 105, def: 200, spa: 45, spd: 65, spe: 30},
 		types: ["Steel", "Ground"],
+		// Abilities update
 		abilities: {0: "Sheer Force", 1: "Sturdy", H: "Sand Force"},
 	},
 	sudowoodo: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 75, atk: 115, def: 130, spa: 30, spd: 80, spe: 30},
+		baseStats: {hp: 85, atk: 115, def: 125, spa: 30, spd: 80, spe: 30},
 		types: ["Rock"],
 		abilities: {0: "Sturdy", 1: "Rock Head", H: "Rattled"},
 	},
@@ -1833,14 +1922,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	sunflora: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 75, atk: 55, def: 75, spa: 105, spd: 85, spe: 85},
+		baseStats: {hp: 75, atk: 75, def: 75, spa: 105, spd: 85, spe: 60},
 		// Types update
 		types: ["Grass", "Fire"],
 		abilities: {0: "Chlorophyll", 1: "Solar Power", H: "Early Bird"},
 	},
 	sunkern: {
 		inherit: true,
-		baseStats: {hp: 30, atk: 30, def: 30, spa: 30, spd: 30, spe: 30},
+		// BST update
+		baseStats: {hp: 50, atk: 30, def: 50, spa: 30, spd: 50, spe: 30},
 		types: ["Grass"],
 		abilities: {0: "Chlorophyll", 1: "Solar Power", H: "Early Bird"},
 	},
@@ -1871,25 +1961,29 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	taurospaldeacombat: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100},
+		// BST update
+		baseStats: {hp: 75, atk: 120, def: 105, spa: 30, spd: 70, spe: 100},
 		types: ["Fighting"],
 		abilities: {0: "Intimidate", 1: "Anger Point", H: "Cud Chew"},
 	},
 	taurospaldeablaze: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100},
+		// BST update
+		baseStats: {hp: 75, atk: 110, def: 105, spa: 40, spd: 70, spe: 100},
 		types: ["Fighting", "Fire"],
 		abilities: {0: "Intimidate", 1: "Anger Point", H: "Cud Chew"},
 	},
 	taurospaldeaaqua: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100},
+		// BST update
+		baseStats: {hp: 75, atk: 110, def: 105, spa: 40, spd: 70, spe: 100},
 		types: ["Fighting", "Water"],
 		abilities: {0: "Intimidate", 1: "Anger Point", H: "Cud Chew"},
 	},
 	tauros: {
 		inherit: true,
-		baseStats: {hp: 75, atk: 100, def: 95, spa: 40, spd: 70, spe: 110},
+		// BST update
+		baseStats: {hp: 75, atk: 110, def: 95, spa: 40, spd: 70, spe: 110},
 		types: ["Normal"],
 		abilities: {0: "Intimidate", 1: "Anger Point", H: "Sheer Force"},
 	},
@@ -1938,14 +2032,16 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	typhlosionhisui: {
 		inherit: true,
-		baseStats: {hp: 73, atk: 84, def: 78, spa: 119, spd: 85, spe: 95},
+		// BST update
+		baseStats: {hp: 73, atk: 84, def: 78, spa: 120, spd: 85, spe: 95},
 		types: ["Fire", "Ghost"],
 		// Abilities update
 		abilities: {0: "Blaze", 1: "Flame Body", H: "Frisk"},
 	},
 	typhlosion: {
 		inherit: true,
-		baseStats: {hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100},
+		// BST update
+		baseStats: {hp: 78, atk: 84, def: 78, spa: 110, spd: 85, spe: 100},
 		// Types update
 		types: ["Fire", "Ground"],
 		// Abilities update
@@ -1973,7 +2069,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	unown: {
 		inherit: true,
-		baseStats: {hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48},
+		// BST update
+		baseStats: {hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 72},
 		types: ["Psychic"],
 		abilities: {0: "Levitate"},
 	},
@@ -2005,20 +2102,23 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	venomoth: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 70, atk: 65, def: 60, spa: 115, spd: 75, spe: 90},
+		baseStats: {hp: 70, atk: 65, def: 60, spa: 110, spd: 75, spe: 90},
 		types: ["Bug", "Poison"],
 		abilities: {0: "Shield Dust", 1: "Tinted Lens", H: "Wonder Skin"},
 	},
 	venonat: {
 		inherit: true,
-		baseStats: {hp: 60, atk: 55, def: 50, spa: 40, spd: 55, spe: 45},
+		// BST update
+		baseStats: {hp: 65, atk: 55, def: 55, spa: 50, spd: 60, spe: 45},
 		types: ["Bug", "Poison"],
 		abilities: {0: "Compound Eyes", 1: "Tinted Lens", H: "Run Away"},
 	},
 	venusaur: {
 		inherit: true,
-		baseStats: {hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80},
+		// BST update
+		baseStats: {hp: 80, atk: 87, def: 85, spa: 103, spd: 100, spe: 80},
 		types: ["Grass", "Poison"],
+		// Abilities update
 		abilities: {0: "Overgrow", 1: "Chlorophyll", H: "Thick Fat"},
 	},
 	victreebel: {
@@ -2037,13 +2137,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	voltorbhisui: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 30, def: 50, spa: 55, spd: 55, spe: 100},
+		// BST update
+		baseStats: {hp: 40, atk: 30, def: 50, spa: 65, spd: 65, spe: 100},
 		types: ["Electric", "Grass"],
 		abilities: {0: "Soundproof", 1: "Static", H: "Aftermath"},
 	},
 	voltorb: {
 		inherit: true,
-		baseStats: {hp: 40, atk: 30, def: 50, spa: 55, spd: 55, spe: 100},
+		// BST update
+		baseStats: {hp: 40, atk: 30, def: 50, spa: 65, spd: 65, spe: 100},
 		types: ["Electric"],
 		abilities: {0: "Soundproof", 1: "Static", H: "Aftermath"},
 	},
@@ -2064,6 +2166,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 59, atk: 63, def: 80, spa: 65, spd: 80, spe: 58},
 		types: ["Water"],
+		// Abilities update
 		abilities: {0: "Torrent", 1: "Rain Dish", H: "Shell Armor"},
 	},
 	weavile: {
@@ -2089,6 +2192,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 65, atk: 90, def: 120, spa: 85, spd: 70, spe: 60},
 		types: ["Poison", "Fairy"],
+		// Abilities update
 		abilities: {0: "Levitate", 1: "Neutralizing Gas", H: "White Smoke"},
 	},
 	weezing: {
@@ -2100,7 +2204,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	wigglytuff: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 148, atk: 70, def: 55, spa: 85, spd: 65, spe: 45},
+		baseStats: {hp: 145, atk: 60, def: 55, spa: 95, spd: 65, spe: 45},
 		types: ["Normal", "Fairy"],
 		// Abilities update
 		abilities: {0: "Cute Charm", 1: "Competitive", H: "Soundproof"},
@@ -2109,17 +2213,20 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 190, atk: 33, def: 58, spa: 33, spd: 58, spe: 33},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Shadow Tag"},
 	},
 	wooperpaldea: {
 		inherit: true,
-		baseStats: {hp: 55, atk: 45, def: 45, spa: 25, spd: 25, spe: 15},
+		// BST update
+		baseStats: {hp: 55, atk: 55, def: 55, spa: 25, spd: 25, spe: 15},
 		types: ["Poison", "Ground"],
 		abilities: {0: "Poison Point", 1: "Water Absorb", H: "Unaware"},
 	},
 	wooper: {
 		inherit: true,
-		baseStats: {hp: 55, atk: 45, def: 45, spa: 25, spd: 25, spe: 15},
+		// BST update
+		baseStats: {hp: 55, atk: 55, def: 55, spa: 25, spd: 25, spe: 15},
 		types: ["Water", "Ground"],
 		abilities: {0: "Damp", 1: "Water Absorb", H: "Unaware"},
 	},
@@ -2127,6 +2234,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		baseStats: {hp: 95, atk: 23, def: 48, spa: 23, spd: 48, spe: 23},
 		types: ["Psychic"],
+		// Abilities update
 		abilities: {0: "Shadow Tag"},
 	},
 	wyrdeer: {
@@ -2138,7 +2246,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	xatu: {
 		inherit: true,
 		// BST update
-		baseStats: {hp: 65, atk: 75, def: 70, spa: 100, spd: 70, spe: 100},
+		baseStats: {hp: 65, atk: 65, def: 70, spa: 105, spd: 80, spe: 95},
 		types: ["Psychic", "Flying"],
 		abilities: {0: "Synchronize", 1: "Early Bird", H: "Magic Bounce"},
 	},

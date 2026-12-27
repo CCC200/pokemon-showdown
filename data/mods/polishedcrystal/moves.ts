@@ -212,6 +212,38 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		type: "Normal",
 	},
+	irontail: {
+		inherit: true,
+		accuracy: 80,
+	},
+	counter: {
+		inherit: true,
+		accuracy: true,
+	},
+	honeclaws: {
+		inherit: true,
+		pp: 40,
+	},
+	growth: {
+		inherit: true,
+		type: "Grass",
+	},
+	mirrorcoat: {
+		inherit: true,
+		accuracy: true,
+	},
+	softboiled: {
+		inherit: true,
+		pp: 10,
+	},
+	metronome: {
+		inherit: true,
+		pp: 20,
+	},
+	rockblast: {
+		inherit: true,
+		pp: 25,
+	},
 	// IMPORTED MOVES
 	// Available moves with no changes
 	teleport: {
@@ -242,9 +274,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	safeguard: {
-		inherit: true,
-	},
-	irontail: {
 		inherit: true,
 	},
 	return: {
@@ -290,9 +319,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	bodyslam: {
-		inherit: true,
-	},
-	counter: {
 		inherit: true,
 	},
 	doubleedge: {
@@ -392,9 +418,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	dragonclaw: {
-		inherit: true,
-	},
-	honeclaws: {
 		inherit: true,
 	},
 	bulldoze: {
@@ -649,9 +672,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	absorb: {
 		inherit: true,
 	},
-	growth: {
-		inherit: true,
-	},
 	suckerpunch: {
 		inherit: true,
 	},
@@ -787,22 +807,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	aurasphere: {
 		inherit: true,
 	},
-	mirrorcoat: {
-		inherit: true,
-	},
 	shellsmash: {
 		inherit: true,
 	},
 	gyroball: {
 		inherit: true,
 	},
-	softboiled: {
-		inherit: true,
-	},
 	milkdrink: {
-		inherit: true,
-	},
-	metronome: {
 		inherit: true,
 	},
 	minimize: {
@@ -841,9 +852,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	iciclecrash: {
 		inherit: true,
 	},
-	rockblast: {
-		inherit: true,
-	},
 	superfang: {
 		inherit: true,
 	},
@@ -871,9 +879,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	transform: {
 		inherit: true,
 	},
-	hijumpkick: {
-		inherit: true,
-	},
 	hornattack: {
 		inherit: true,
 	},
@@ -899,6 +904,9 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 	},
 	hyperfang: {
+		inherit: true,
+	},
+	highjumpkick: {
 		inherit: true,
 	},
 };
