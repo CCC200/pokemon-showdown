@@ -20,4 +20,8 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		inherit: true,
 		shortDesc: "If Hail is active, this Pokemon's Speed is doubled.",
 	},
+	megasol: {
+		inherit: true,
+		isNonstandard: null,
+	},
 };
