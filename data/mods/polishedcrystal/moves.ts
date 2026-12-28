@@ -218,6 +218,8 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			chance: 20,
 			volatileStatus: 'flinch',
 		},
+		desc: "Has a 20% chance to make the target flinch.",
+		shortDesc: "20% chance to make the target flinch.",
 	},
 	irontail: {
 		inherit: true,
@@ -255,6 +257,8 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 				spa: -1,
 			},
 		},
+		desc: "Has a 10% chance to lower the target's Special Attack by 1 stage.",
+		shortDesc: "10% chance to lower the target's Sp. Atk by 1.",
 	},
 	rockblast: {
 		inherit: true,
@@ -263,6 +267,8 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	xscissor: {
 		inherit: true,
 		critRatio: 2,
+		desc: "Has a higher chance for a critical hit.",
+		shortDesc: "High critical hit ratio.",
 	},
 	dragonclaw: {
 		inherit: true,
