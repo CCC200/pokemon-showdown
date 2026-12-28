@@ -53,6 +53,17 @@ type Replay = Omit<ReplayRow, 'formatid' | 'players' | 'password' | 'views'> & {
 	password?: string | null,
 };
 
+/**
+ * Prefixes a replay ID with `Config.serverid` on non-main servers, matching
+ * how replays are uploaded. Idempotent for already-prefixed IDs.
+ */
+export function getServerReplayId(id: string) {
+	const serverid = Config.serverid;
+	if (!serverid || serverid === 'showdown') return id;
+	const prefix = `${serverid}-`;
+	return id.startsWith(prefix) ? id : prefix + id;
+}
+
 export const Replays = new class {
 	db = replaysDB as unknown;
 	replaysTable = replays as unknown;

@@ -2,6 +2,7 @@ import { FS, Utils, Net, ProcessManager } from '../../lib';
 import { getCommonBattles } from '../chat-commands/info';
 import * as ConfigLoader from '../config-loader';
 import { ReplayLite } from '../replaylite';
+import { getServerReplayId } from '../replays';
 import type { Punishment } from '../punishments';
 import type { PartialModlogEntry, ModlogID } from '../modlog';
 import { runPunishments } from './helptickets-auto';
@@ -13,7 +14,7 @@ const TICKET_CACHE_TIME = 24 * 60 * 60 * 1000; // 24 hours
 const TICKET_BAN_DURATION = 48 * 60 * 60 * 1000; // 48 hours
 export const BATTLES_REGEX = /\bbattle-(?:[a-z0-9]+)-(?:[0-9]+)(?:-[a-z0-9]{31}pw)?/g;
 export const REPLAY_REGEX = new RegExp(
-	`${Utils.escapeRegex(Config.routes.replays)}/(?:[a-z0-9]-)?(?:[a-z0-9]+)-(?:[0-9]+)(?:-[a-z0-9]{31}pw)?`, "g"
+	`${Utils.escapeRegex(Config.routes.replays)}/(?:[a-z0-9]+-)?(?:[a-z0-9]+)-(?:[0-9]+)(?:-[a-z0-9]{31}pw)?`, "g"
 );
 const REPORT_NAMECOLORS: { [k: string]: string } = {
 	p1: 'DodgerBlue',
@@ -934,7 +935,7 @@ export async function getBattleLog(battle: string, noReplay = false): Promise<Ba
 		battle = battle.replace(`battle-`, ''); // don't wanna strip passwords
 
 		if (ReplayLite.enabled) {
-			data = await ReplayLite.get(battle);
+			data = await ReplayLite.getByBattleId(battle);
 		} else if (Rooms.Replays.db) { // direct conn exists, use it
 			if (battle.endsWith('pw')) {
 				battle = battle.slice(0, battle.lastIndexOf("-", battle.length - 2));
@@ -983,7 +984,7 @@ export async function getBattleLog(battle: string, noReplay = false): Promise<Ba
 		return {
 			log: chat,
 			title: `${players.p1} vs ${players.p2}`,
-			url: `https://${Config.routes.replays}/${battle}`,
+			url: `https://${Config.routes.replays}/${getServerReplayId(battle)}`,
 			players,
 			pokemon: mons,
 		};

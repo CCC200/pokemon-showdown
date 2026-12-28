@@ -8,6 +8,7 @@
  * @license MIT
  */
 import { Net } from '../lib';
+import { getServerReplayId } from './replays';
 
 export interface ReplayLiteReplay {
 	id: string;
@@ -77,5 +78,19 @@ export const ReplayLite = new class {
 		} catch {
 			return null;
 		}
+	}
+
+	/**
+	 * Fetches a replay by battle ID, tolerating both the server-id-prefixed
+	 * replay ID (as uploaded) and the unprefixed battle ID.
+	 */
+	async getByBattleId(battleId: string): Promise<ReplayLiteReplay | null> {
+		const serverReplayId = getServerReplayId(battleId);
+		const replayIds = serverReplayId === battleId ? [battleId] : [serverReplayId, battleId];
+		for (const replayId of replayIds) {
+			const replay = await this.get(replayId);
+			if (replay) return replay;
+		}
+		return null;
 	}
 };

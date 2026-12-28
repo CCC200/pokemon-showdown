@@ -43,7 +43,7 @@ import { MinorActivity, type MinorActivityData } from './room-minor-activity';
 import { Roomlogs, type Roomlog } from './roomlogs';
 import { RoomAuth } from './user-groups';
 import { type PartialModlogEntry, mainModlog } from './modlog';
-import { Replays } from './replays';
+import { Replays, getServerReplayId } from './replays';
 import { ReplayLite } from './replaylite';
 import * as crypto from 'crypto';
 import type { SubProcessesConfig } from './config-loader';
@@ -2098,7 +2098,7 @@ export class GameRoom extends BasicRoom {
 
 		if (ReplayLite.enabled) {
 			try {
-				const idWithServer = Config.serverid === 'showdown' ? id : `${Config.serverid}-${id}`;
+				const idWithServer = getServerReplayId(id);
 				const fullid = await ReplayLite.upload({
 					id: idWithServer,
 					format: format.name,
@@ -2110,7 +2110,9 @@ export class GameRoom extends BasicRoom {
 					views: 0,
 					rating: Math.round(rating || 0) || null,
 					private: hidden,
-					password: password || null,
+					// "hidden" replays (2) are visible to anyone with the link,
+					// matching the direct replays database behavior.
+					password: hidden === 2 ? null : (password || null),
 				});
 				const url = `https://${Config.routes.replays}/${fullid}`;
 				connection?.popup(
@@ -2129,7 +2131,7 @@ export class GameRoom extends BasicRoom {
 		// directly.
 
 		if (Replays.db) {
-			const idWithServer = Config.serverid === 'showdown' ? id : `${Config.serverid}-${id}`;
+			const idWithServer = getServerReplayId(id);
 			try {
 				const fullid = await Replays.add({
 					id: idWithServer,

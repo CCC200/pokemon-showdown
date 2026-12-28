@@ -1338,7 +1338,7 @@ export const commands: Chat.ChatCommands = {
 			log = tarRoom.log.log;
 		} else if (ReplayLite.enabled) {
 			const battleId = roomid.slice('battle-'.length);
-			const replayData = await ReplayLite.get(battleId);
+			const replayData = await ReplayLite.getByBattleId(battleId);
 			if (!replayData) {
 				throw new Chat.ErrorMessage(`No room or replay found for that battle.`);
 			}

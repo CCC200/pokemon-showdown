@@ -11,6 +11,7 @@ import * as Artemis from '../artemis';
 import { FS, Utils } from '../../lib';
 import { toID } from '../../sim/dex-data';
 import { getBattleLog, getBattleLinks, HelpTicket } from './helptickets';
+import { getServerReplayId } from '../replays';
 import type { GlobalPermission } from '../user-groups';
 
 const WHITELIST = ["mia"];
@@ -1955,7 +1956,7 @@ export const pages: Chat.PageTable = {
 			for (const log of logs) {
 				const { roomid } = log;
 				buf += `<tr>`;
-				buf += `<td><a href="https://${Config.routes.replays}/${roomid.slice(7)}">${roomid}</a></td>`;
+				buf += `<td><a href="https://${Config.routes.replays}/${getServerReplayId(roomid.slice(7))}">${roomid}</a></td>`;
 				if (!userid) buf += `<td>${log.userid}</td>`;
 				buf += Utils.html`<td>${log.message}</td>`;
 				buf += `<td>${Chat.toTimestamp(new Date(log.time))}</td>`;

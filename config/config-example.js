@@ -227,6 +227,8 @@ exports.routes = {
  *   If set, replays are uploaded to this server instead of the login server.
  *   `url` is the base URL of the replay-lite server, e.g. 'http://127.0.0.1:5000'
  *   `secret` must match the contents of replay-lite's secret.txt
+ *   Replay IDs are prefixed with `exports.serverid` when it is set to anything
+ *   other than 'showdown'.
  * @type {{url: string, secret: string} | null}
  */
 exports.replaylite = null;
